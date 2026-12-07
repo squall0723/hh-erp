@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HH ERP · 中小企业经营管理系统｜私有化部署 / 在线订阅</title>
+<meta name="description" content="HH ERP 面向中小企业的经营管理系统：采购、销售、库存、出纳、基础报表一体化，电脑网页 / 微信公众号都能用。提供私有化部署（On-Premise）与在线订阅版（SaaS）两种版本。">
+<script>document.documentElement.classList.add('js-ready');</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M7 7v18M16 7v18M25 7v18M7 16h18"></path></svg></span>
+      <span class="brand-name"><span class="hh">HH</span><span class="erp">ERP</span></span>
+    </a>
+    <div class="menu" id="menu">
+      <a class="cur" href="index.html#top">总述</a>
+      <a href="index.html#pain">管理痛点</a>
+      <a href="index.html#value">核心价值</a>
+      <a href="index.html#usage">怎么用</a>
+      <a href="index.html#features">功能模块</a>
+      <a href="index.html#editions">版本选择</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="on-premise.html">私有化部署（On-Premise）</a>
+      <a href="saas.html">在线订阅版（SaaS）</a>
+      <a class="btn btn-primary btn-sm" href="saas.html#cta">免费试用</a>
+    </div>
+    <button class="menu-toggle" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-brand reveal">
+        <span class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M7 7v18M16 7v18M25 7v18M7 16h18"></path></svg></span>
+        <span class="hb-text"><span class="hb-name"><span class="hh">HH</span> <span class="erp">ERP</span></span><span class="hb-tag">中小企业经营管理系统｜私有化部署 / 在线订阅</span></span>
+      </div>
+      <h1 class="reveal"><span class="h1-line">让企业管理</span><span class="h1-accent grad-text">轻一点、快一点、稳一点</span></h1>
+      <p class="sub reveal">基础款覆盖<b>采购、销售、库存、出纳、基础报表</b>。使用灵活：<b>电脑用网页打开即操作，手机在微信公众号里办业务，业务消息推送到微信</b>。部署方式可选私有化部署（On-Premise）或在线订阅版（SaaS）。</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-gold" href="#cta">免费试用 3 个月 →</a>
+        <a class="btn btn-ghost" href="#editions">查看两个版本</a>
+      </div>
+      <p class="hero-note reveal"><span>●</span> 5 人以内免费试用 3 个月　·　标准版 780 元/月起　·　含维护与升级服务</p>
+      
+    </div>
+    <div class="mockup reveal">
+      <div class="app float">
+        <div class="app-bar"><i style="background:#ff6b81"></i><i style="background:#ffc857"></i><i style="background:#2ee6a8"></i></div>
+        <div class="app-body">
+          <aside class="app-side">
+            <div class="s-title">经营总览</div>
+            <div class="nav-i on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>经营总览</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 3 3 5-6"></path></svg>采购管理</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8-8-8 8M4 12v8h16v-8"></path></svg>销售管理</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path></svg>库存管理</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>基础报表</div>
+          </aside>
+          <div class="app-main">
+            <div class="app-hi"><b>经营总览</b><span>实时数据 · 今日</span></div>
+            <div class="kpis">
+              <div class="kpi"><div class="k-l">今日销售额</div><div class="k-v">¥ 128,600</div><div class="k-d">↑ 12.4%</div></div>
+              <div class="kpi"><div class="k-l">待办事项</div><div class="k-v">23</div><div class="k-d" style="color:#ff6b81">8 项紧急</div></div>
+              <div class="kpi"><div class="k-l">库存预警</div><div class="k-v">15</div><div class="k-d" style="color:#ff6b81">3 项超期</div></div>
+            </div>
+            <div class="chart">
+              <div class="c-t">近 6 个月营收趋势</div>
+              <div class="bars">
+                <div class="b" style="height:42%"></div><div class="b" style="height:58%"></div>
+                <div class="b" style="height:50%"></div><div class="b" style="height:74%"></div>
+                <div class="b" style="height:66%"></div><div class="b" style="height:92%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chip c1"><span class="dot"></span><div>两种部署方式<b>私有化部署 / 在线订阅</b></div></div>
+      <div class="chip c2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#35e6ff" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><div>手机随时看<b>老板驾驶舱</b></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">ARE YOU FACING THESE?</span>
+      <h2>这些场景，是不是<span class="g">每天都在发生</span>？</h2>
+      <p class="lead">行业数据显示：38% 的企业已部署 ERP，但仅 17% 深度使用，实施失败率超过 60%。功能堆砌、实施漫长、员工不用——钱花了却成摆设。</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal"><div class="num">01</div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path><path d="M3.3 7L12 12l8.7-5M12 22V12"></path></svg></div><h3>进货不登记，库存糊涂账</h3><p>货进了没登账，库存查不到；10 万的货还压着，采购单又下了。</p></div>
+      <div class="pain reveal"><div class="num">02</div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path><circle cx="12" cy="12" r="3"></circle></svg></div><h3>价格没更新，亏本还在卖</h3><p>价格变了没同步，先进先出靠记忆；账面有利润，一算账白干——亏本单一直在出。</p></div>
+      <div class="pain reveal"><div class="num">03</div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="12" cy="18" r="3"></circle><path d="M8.5 7.5l2 7M15.5 7.5l-2 7"></path></svg></div><h3>盘仓没数据，货丢了都不知道</h3><p>盘仓靠手工，账实对不上；货丢了没人发现，积压、超期没人提醒，钱全压在卖不动的库存里。</p></div>
+      <div class="pain reveal"><div class="num">04</div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg></div><h3>老板看不到真实数据</h3><p>赚了还是亏、货还剩多少，得等财务翻半天。数据到手，商机早过了——别人靠数据抢先，你靠感觉拍脑袋。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section id="value">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">WHY CHOOSE US</span>
+      <h2>一套系统，<span class="g">管住全公司</span></h2>
+      <p class="lead">不做臃肿的大而全，只做中小企业真正用得上的。轻巧、方便、快捷，是我们始终坚持的卖点。</p>
+    </div>
+
+    <div class="showcase-cap reveal">真实界面一览 · 你的经营，一屏掌握</div>
+    <div class="showcase reveal">
+      <div class="showcase-frame">
+        <div class="sc-bar">
+          <div class="sc-dots"><i></i><i></i><i></i></div>
+          <div class="sc-url">HH ERP · 经营总览</div>
+        </div>
+        <div class="sc-body">
+          <aside class="sc-side">
+            <div class="sc-brand"><b>H</b> HH ERP</div>
+            <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>经营总览</a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 3 3 5-6"></path></svg>销售管理</a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8-8-8 8M4 12v8h16v-8"></path></svg>采购管理</a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path></svg>库存管理</a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>基础报表</a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>系统设置</a>
+          </aside>
+          <div class="sc-main">
+            <div class="sc-title"><h3>经营总览</h3><span class="sc-date">数据实时更新 · 今日 09:42</span></div>
+            <div class="sc-kpis">
+              <div class="sc-kpi"><div class="k-label">今日销售额</div><div class="k-num">¥ 128,600</div><span class="k-tag g">↑ 12.4%</span></div>
+              <div class="sc-kpi"><div class="k-label">待办事项</div><div class="k-num">23</div><span class="k-tag">8 项紧急</span></div>
+              <div class="sc-kpi"><div class="k-label">库存预警</div><div class="k-num up">15</div><span class="k-tag">3 项超期</span></div>
+              <div class="sc-kpi"><div class="k-label">本月回款</div><div class="k-num">¥ 86.2 万</div><span class="k-tag g">↑ 8.1%</span></div>
+            </div>
+            <div class="sc-panel">
+              <div class="sc-panel-h">
+                <b>订单交付跟踪</b>
+                <div class="sc-tabs"><span class="on">全部</span><span>延期 <em class="badge">120</em></span></div>
+              </div>
+              <div class="sc-table-wrap"><table class="sc-table">
+                <thead><tr><th>序号</th><th>下单日期</th><th>客户</th><th>未出库数量</th><th>要求交期</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>2026-12-04</td><td>星澜智能科技</td><td class="red">300,000</td><td class="blue">2027-01-29</td></tr>
+                  <tr><td>2</td><td>2026-12-04</td><td>云启电子</td><td class="red">300,000</td><td>2026-12-31</td></tr>
+                  <tr><td>3</td><td>2026-12-04</td><td>恒宇微电子</td><td class="red">9,000</td><td class="blue">2026-12-04</td></tr>
+                  <tr><td>4</td><td>2026-12-04</td><td>星澜智能科技</td><td class="red">3,000</td><td>2026-12-07</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sc-note">界面示意 · 实际功能以版本为准</div>
+      <div class="sc-float"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3"></path></svg>实时数据 · 一屏掌握</div>
+    </div>
+
+    <div class="value-grid">
+      <div class="vcard reveal"><div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"></path></svg></div><h3>轻巧快捷，快速上手</h3></div><p>去掉冗余功能，聚焦进销存核心流程。界面清爽、操作直观，员工无需长时间培训就能用起来。</p></div>
+      <div class="vcard reveal"><div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></div><h3>使用灵活，网页 + 微信公众号</h3></div><p>电脑用网页打开即操作；手机在微信公众号里办业务，下单、审批、查库存随手完成，业务消息推送到微信。出差、开会、在路上，生意照常运转。</p></div>
+      <div class="vcard reveal"><div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3"></path></svg></div><h3>成熟蓝本，流程规范</h3></div><p>以成熟 ERP 为蓝本开发标准版本，统一模块用词标准，把先进的管理流程直接搬进你的企业。</p></div>
+      <div class="vcard reveal"><div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3>数据安全，放心托付</h3></div><p>隐私数据存储加密，并提供每日自动备份。私有化部署的备份为加密文件、与本机密钥绑定；在线订阅版的备份由厂商侧负责。</p></div>
+      <div class="vcard reveal"><div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg></div><h3>按需定制，随需扩展</h3></div><p>标准版开箱即用，定制版按业务流程交付。扩展模块已做好、可按需叠加：生产、委外、加工、OA（行政审批）、项目管理模块（Project Management）。</p></div>
+      <div class="vcard reveal"><div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-2.5.8-2.5 2s.8 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.3 0-2.4-.5-3-1.5M12 6v2M12 16v2"></path></svg></div><h3>成本可控，明码标价</h3></div><p>标准版 780 元/月起，订阅已含维护、升级与服务，不再收其他费用。账号按需增减，投入清清楚楚。</p></div>
+    </div>
+
+    <div class="flow steps5 reveal" style="margin-top:56px">
+      <div class="step"><div class="n num2">01</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 3 3 5-6"></path></svg></div><h4>采购</h4><p>供应商、采购单、入库对账，全程可追溯</p></div>
+      <div class="step"><span class="arrow">→</span><div class="n num2">02</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8-8-8 8M4 12v8h16v-8"></path></svg></div><h4>销售</h4><p>报价、订单、发货、回款，一目了然</p></div>
+      <div class="step"><span class="arrow">→</span><div class="n num2">03</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path></svg></div><h4>库存</h4><p>进出存实时更新，缺货自动预警</p></div>
+      <div class="step"><span class="arrow">→</span><div class="n num2">04</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><h4>出纳</h4><p>收款、付款、资金流水，笔笔清楚</p></div>
+      <div class="step"><span class="arrow">→</span><div class="n num2">05</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M8 7h8M8 11h8M8 15h5"></path></svg></div><h4>基础报表</h4><p>进销存与资金的基础报表，老板随时看</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- USAGE: 呈现方式（怎么用） -->
+<section id="usage">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">HOW TO USE · 呈现方式</span>
+      <h2>使用灵活：<span class="g">电脑用网页，手机用微信公众号</span></h2>
+      <p class="lead">同一套业务，两种用法：电脑上用网页打开就能操作；手机上在微信公众号里操作，公司业务消息还会推送到微信。呈现方式（怎么用）与部署方式（怎么装）是两件事——不管选私有化部署还是在线订阅版，都能这样灵活使用。</p>
+    </div>
+    <div class="dev-row">
+      <div class="dev reveal"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div><h4>电脑 · 网页</h4><p>电脑上用网页打开 HH ERP，直接操作采购、销售、库存、出纳、基础报表</p></div>
+      <div class="dev reveal"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></div><h4>手机 · 微信公众号</h4><p>手机上在微信公众号里操作，下单、审批、查库存随手完成，不用另装独立 App</p></div>
+      <div class="dev reveal"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div><h4>业务消息推送</h4><p>订单、库存、审批等业务动态推送到微信，老板随时掌握</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">MODULES</span>
+      <h2>基础款模块 + <span class="g">扩展模块</span></h2>
+      <p class="lead">基础款覆盖日常经营的核心业务；扩展模块已做好，可按需叠加。</p>
+    </div>
+    <div class="feat-wrap">
+      <div class="feat-box standard reveal">
+        <span class="tag">BASIC · 基础款</span>
+        <h3>基础款模块</h3>
+        <p>采购、销售、库存、出纳、基础报表，覆盖中小企业最常用的核心业务。私有化部署与在线订阅版通用。</p>
+        <div class="mod-grid">
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 3 3 5-6"></path></svg></span><span class="ml">采购</span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8-8-8 8M4 12v8h16v-8"></path></svg></span><span class="ml">销售</span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path></svg></span><span class="ml">库存</span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span><span class="ml">出纳</span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M8 7h8M8 11h8M8 15h5"></path></svg></span><span class="ml">基础报表</span></div>
+        </div>
+      </div>
+      <div class="feat-box custom reveal">
+        <span class="tag">EXTENSION · 扩展模块</span>
+        <h3>扩展模块</h3>
+        <p>已做好、可按需叠加：生产、委外、加工，以及 OA（行政审批）、项目管理模块（Project Management）。</p>
+        <div class="mod-grid">
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span><span class="ml">生产</span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"></path></svg></span><span class="ml">委外</span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path></svg></span><span class="ml">加工</span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2V5a1 1 0 0 1 1-1z"></path><path d="M9 13l2 2 4-4"></path></svg></span><span class="ml">OA<small>行政审批</small></span></div>
+          <div class="mod"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path></svg></span><span class="ml">项目管理模块<small>Project Management</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- EDITIONS -->
+<section id="editions">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">TWO EDITIONS</span>
+      <h2>两种版本，<span class="g">按你的需要选择</span></h2>
+      <p class="lead">同一套 HH ERP，两种部署方式：装在你自己服务器上的<b style="color:#fff">私有化部署（On-Premise）</b>，或开通账号即用的<b style="color:#fff">在线订阅版（SaaS）</b>。</p>
+    </div>
+
+    <div class="ed-grid">
+      <div class="ed onprem reveal">
+        <div class="ed-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></div>
+        <span class="tag">ON-PREMISE · 装在你自己的服务器</span>
+        <h3>私有化部署<small>On-Premise</small></h3>
+        <div class="ed-one">数据留在客户自己的环境，备份带得走、别处打不开。</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span>安装在<b>客户自己的服务器</b>：公司自有机器，或客户自己租的云主机（仍属私有化）</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span><b>先放隐藏密钥文件</b>，再安装 ERP，安装完成后独立生成数据库文件</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span><b>每天 23:00</b> 自动生成加密备份，与该机密钥绑定</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span>备份拷到其他电脑是乱码，<b>只能在装有对应密钥的那台服务器上打开</b></span></li>
+        </ul>
+        <div class="ed-cta">
+          <a class="btn btn-primary" href="on-premise.html">了解私有化部署 →</a>
+          
+        </div>
+      </div>
+      <div class="ed saas reveal">
+        <div class="ed-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6-1.5A4 4 0 0 0 7 19h10.5z"></path></svg></div>
+        <span class="tag">SAAS · 开通账号即用</span>
+        <h3>在线订阅版<small>SaaS</small></h3>
+        <div class="ed-one">开通即用、少运维，适合不想自建服务器的中小企业。</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span>系统跑在<b>我们（厂商）侧的服务器</b>上，开通账号即可使用</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span>电脑用网页、手机在<b>微信公众号</b>里办业务（两种部署都支持）</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span><b>按月 / 年订阅</b>，客户无需自己安装程序、密钥和数据库</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span>数据存储与日常备份<b>由厂商侧负责</b></span></li>
+        </ul>
+        <div class="ed-cta">
+          <a class="btn btn-gold" href="saas.html">了解在线订阅版 →</a>
+          
+        </div>
+      </div>
+    </div>
+
+    <p class="placeholder-note" style="text-align:center;margin-top:26px">报价详见各版本页：<a href="on-premise.html#price" style="color:var(--cyan)">私有化部署（On-Premise）报价</a>　·　<a href="saas.html#price" style="color:var(--cyan)">在线订阅版（SaaS）价格</a></p>
+  </div>
+</section>
+
+
+<!-- COMPARE -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">COMPARE</span>
+      <h2>两个版本，<span class="g">一张表看清差别</span></h2>
+      <p class="lead">功能都是同一套进销存；区别在于系统装在谁的服务器上、密钥和备份由谁负责。</p>
+    </div>
+    <div class="cmp-wrap reveal">
+      <table class="cmp">
+        <thead><tr><th>对比项</th><th class="onprem">私有化部署<small>On-Premise</small></th><th class="saas">在线订阅版<small>SaaS</small></th></tr></thead>
+        <tbody>
+        <tr><th scope="row">服务器在哪</th><td>装在<b>客户自己的服务器</b>上：公司自有机器，或客户自己租的云主机（仍属私有化）</td><td>跑在<b>我们（厂商）侧的服务器</b>上</td></tr>
+        <tr><th scope="row">如何开始使用</th><td>由我们提供安装包与部署支持，在客户环境完成部署：先放隐藏密钥文件，再安装 ERP</td><td><b>开通账号即用</b></td></tr>
+        <tr><th scope="row">客户需要安装什么</th><td>在自己的服务器上放置密钥文件并安装 ERP；安装后<b>独立生成数据库文件</b></td><td>无需自己安装程序、密钥和数据库</td></tr>
+        <tr><th scope="row">密钥</th><td>运行前放置<b>隐藏密钥文件</b>（一般不可见），一机一密钥</td><td>不在客户机器上放置密钥文件</td></tr>
+        <tr><th scope="row">数据与备份</th><td>每天 <b>23:00</b> 自动备份为加密文件，与该机密钥绑定；拷到其他电脑是乱码，只能在装有对应密钥的那台服务器上打开</td><td>数据存储与日常备份由<b>厂商侧负责</b></td></tr>
+        <tr><th scope="row">计费方式</th><td>服务器或电脑由客户自行购买；<b>部署费 ¥8,000</b>（含 2 次同城上门）+ <b>管理费 ¥3,000/月</b>（不限人数，含每年 1 次同城上门）；外地交通费与住宿费客户承担</td><td><b>按月 / 年订阅</b>：5 人以内免费试用 3 个月，标准版 ¥780/月起</td></tr>
+        <tr><th scope="row">适合谁</th><td>希望系统与数据放在自己环境、自己掌握备份的企业</td><td>不想自建服务器、希望少运维、快速上线的中小企业</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final" id="cta">
+  <div class="wrap">
+    <div class="final-inner reveal">
+      <span class="eyebrow">GET STARTED</span>
+      <h2><span class="th-line">选好版本，</span><span class="g">先把管理跑起来</span></h2>
+      <p class="lead">想先体验？在线订阅版 5 人以内免费试用 3 个月。想装在自己的服务器上？欢迎咨询私有化部署。</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="saas.html#cta">免费试用 3 个月 →</a>
+        <a class="btn btn-ghost" href="on-premise.html#consult">咨询私有化部署</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 HH ERP · 中小企业经营管理系统｜私有化部署 / 在线订阅</div>
+    <div>私有化部署（On-Premise）　·　在线订阅版（SaaS）　·　标准版订阅　·　定制版交付</div>
+  </div>
+</footer>
+
+
+<script>
+// scroll progress
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+});
+// reveal on scroll
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(Math.min(i%4,3)*45)+'ms';
+  io.observe(el);
+});
+// 兜底：若某些元素因布局变化未进入视口，2.5 秒后强制显示，避免内容永久隐藏
+setTimeout(()=>{document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'))},2500);
+// menu
+const menu=document.getElementById('menu'),btn=document.getElementById('menuBtn');
+btn.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// free trial form
+const trialForm=document.getElementById('trialForm'),tfMsg=document.getElementById('tfMsg');
+if(trialForm){
+  trialForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const name=trialForm.elements.name.value.trim();
+    const phone=trialForm.elements.phone.value.trim();
+    const company=trialForm.elements.company.value.trim();
+    if(!name||!phone||!company){
+      tfMsg.style.background='rgba(255,107,129,.12)';
+      tfMsg.style.borderColor='rgba(255,107,129,.4)';
+      tfMsg.style.color='var(--red)';
+      tfMsg.textContent='请填写联系人、手机号和公司名称';
+      tfMsg.classList.add('show');
+      return;
+    }
+    if(!/^1\d{10}$/.test(phone.replace(/[\s-]/g,''))){
+      tfMsg.style.background='rgba(255,107,129,.12)';
+      tfMsg.style.borderColor='rgba(255,107,129,.4)';
+      tfMsg.style.color='var(--red)';
+      tfMsg.textContent='请填写有效的 11 位手机号';
+      tfMsg.classList.add('show');
+      return;
+    }
+    // ===== 接入真实接口的位置 =====
+    // 这里目前是演示提交。上线时把下面这段替换为真实提交：
+    //   fetch('你的接口地址',{method:'POST',headers:{'Content-Type':'application/json'},
+    //     body:JSON.stringify({name,phone,company,industry:trialForm.elements.industry.value})})
+    //     .then(r=>r.json()).then(()=>显示成功).catch(()=>显示失败);
+    // 也可以用表单服务（金数据/腾讯问卷/飞书表单）的 action 地址替换 form 的 action。
+    tfMsg.style.background='rgba(46,230,168,.12)';
+    tfMsg.style.borderColor='rgba(46,230,168,.35)';
+    tfMsg.style.color='var(--green)';
+    tfMsg.textContent='✓ 提交成功！我们将在 1 个工作日内联系你，开通试用账号。';
+    tfMsg.classList.add('show');
+    trialForm.querySelector('.tf-submit').disabled=true;
+    trialForm.querySelector('.tf-submit').textContent='已提交申请';
+  });
+}
+</script>
+
+
+</body></html>

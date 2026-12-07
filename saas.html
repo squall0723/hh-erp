@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HH ERP · 在线订阅版（SaaS）</title>
+<meta name="description" content="HH ERP 在线订阅版（SaaS）：系统跑在厂商服务器上，开通账号即用，按月 / 年订阅，数据存储与日常备份由厂商负责。5 人以内免费试用 3 个月。">
+<script>document.documentElement.classList.add('js-ready');</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M7 7v18M16 7v18M25 7v18M7 16h18"></path></svg></span>
+      <span class="brand-name"><span class="hh">HH</span><span class="erp">ERP</span></span>
+    </a>
+    <div class="menu" id="menu">
+      <a href="index.html#top">总述</a>
+      <a href="index.html#pain">管理痛点</a>
+      <a href="index.html#value">核心价值</a>
+      <a href="index.html#features">功能模块</a>
+      <a href="index.html#editions">版本选择</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="on-premise.html">私有化部署（On-Premise）</a>
+      <a class="cur" href="saas.html">在线订阅版（SaaS）</a>
+      <a class="btn btn-primary btn-sm" href="saas.html#cta">免费试用</a>
+    </div>
+    <button class="menu-toggle" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero sub-hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="crumb reveal"><a href="index.html">总述</a><span>/</span>在线订阅版（SaaS）</div>
+      <span class="eyebrow reveal">SAAS · SOFTWARE AS A SERVICE</span>
+      <h1 class="reveal">在线订阅版<span class="en grad-text">SaaS</span></h1>
+      <p class="sub reveal">系统跑在<b>我们（厂商）侧的服务器</b>上，开通账号即用。按月 / 年订阅，客户无需自己安装程序、密钥和数据库。</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-gold" href="#cta">免费试用 3 个月 →</a>
+        <a class="btn btn-ghost" href="#price">查看订阅价格</a>
+      </div>
+      <p class="hero-note reveal"><span>●</span> 5 人以内免费试用 3 个月　·　标准版 780 元/月起　·　含维护与升级服务</p>
+    </div>
+    <div class="mockup reveal">
+      <div class="app float">
+        <div class="app-bar"><i style="background:#ff6b81"></i><i style="background:#ffc857"></i><i style="background:#2ee6a8"></i></div>
+        <div class="app-body">
+          <aside class="app-side">
+            <div class="s-title">经营总览</div>
+            <div class="nav-i on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>经营总览</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-4 3 3 5-6"></path></svg>采购管理</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8-8-8 8M4 12v8h16v-8"></path></svg>销售管理</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5z"></path></svg>库存管理</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>基础报表</div>
+          </aside>
+          <div class="app-main">
+            <div class="app-hi"><b>经营总览</b><span>实时数据 · 今日</span></div>
+            <div class="kpis">
+              <div class="kpi"><div class="k-l">今日销售额</div><div class="k-v">¥ 128,600</div><div class="k-d">↑ 12.4%</div></div>
+              <div class="kpi"><div class="k-l">待办事项</div><div class="k-v">23</div><div class="k-d" style="color:#ff6b81">8 项紧急</div></div>
+              <div class="kpi"><div class="k-l">库存预警</div><div class="k-v">15</div><div class="k-d" style="color:#ff6b81">3 项超期</div></div>
+            </div>
+            <div class="chart">
+              <div class="c-t">近 6 个月营收趋势</div>
+              <div class="bars">
+                <div class="b" style="height:42%"></div><div class="b" style="height:58%"></div>
+                <div class="b" style="height:50%"></div><div class="b" style="height:74%"></div>
+                <div class="b" style="height:66%"></div><div class="b" style="height:92%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chip c1"><span class="dot"></span><div>日常备份<b>由厂商侧负责</b></div></div>
+      <div class="chip c2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#35e6ff" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M11 18h2"></path></svg><div>手机随时看<b>老板驾驶舱</b></div></div>
+    </div>
+  </div>
+</header>
+
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">WHY SAAS</span>
+      <h2>开通即用，<span class="g">少运维</span></h2>
+      <p class="lead">SaaS 即 Software as a Service（软件即服务）。系统由我们在厂商侧服务器上运行和维护，客户开通账号就能用。</p>
+    </div>
+    <div class="sec-grid">
+      <div class="sec reveal"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6-1.5A4 4 0 0 0 7 19h10.5z"></path></svg></span><div><h4>跑在厂商服务器</h4><p>系统运行在我们（厂商）侧的服务器上，客户不用准备服务器。</p></div></div>
+      <div class="sec reveal"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"></path></svg></span><div><h4>开通账号即用</h4><p>开通账号即可使用，客户无需自己安装程序、密钥和数据库。</p></div></div>
+      <div class="sec reveal"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></span><div><h4>少运维</h4><p>服务器、日常备份与运维都由厂商侧负责，客户不用自己维护。</p></div></div>
+      <div class="sec reveal"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><div><h4>按月 / 年订阅</h4><p>按订阅周期付费，订阅已含维护、升级与服务。</p></div></div>
+      <div class="sec reveal"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span><div><h4>备份由厂商负责</h4><p>数据存储与日常备份由厂商侧负责，不在客户机器上放置密钥文件。</p></div></div>
+      <div class="sec reveal"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><div><h4>适合的企业</h4><p>不想自建服务器、希望少运维、快速上线的中小企业。</p></div></div>
+    </div>
+    <div class="flow" style="margin-top:56px">
+      <div class="step"><div class="n num2">01</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></div><h4>留下联系方式</h4><p>填写页面下方的试用申请，1 个工作日内联系你</p></div>
+      <div class="step"><span class="arrow">→</span><div class="n num2">02</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"></path></svg></div><h4>开通试用账号</h4><p>顾问帮你配置好系统、导入基础数据</p></div>
+      <div class="step"><span class="arrow">→</span><div class="n num2">03</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></div><h4>开通即用</h4><p>账号开通后即可使用，无需自己安装程序、密钥和数据库</p></div>
+      <div class="step"><span class="arrow">→</span><div class="n num2">04</div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><h4>满意再订阅</h4><p>5 人以内免费试用 3 个月，满意后按月 / 年订阅</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">COMPARE</span>
+      <h2>两个版本，<span class="g">一张表看清差别</span></h2>
+      <p class="lead">功能都是同一套进销存；区别在于系统装在谁的服务器上、密钥和备份由谁负责。</p>
+    </div>
+    <div class="cmp-wrap reveal">
+      <table class="cmp">
+        <thead><tr><th>对比项</th><th class="onprem">私有化部署<small>On-Premise</small></th><th class="saas">在线订阅版<small>SaaS</small></th></tr></thead>
+        <tbody>
+        <tr><th scope="row">服务器在哪</th><td>装在<b>客户自己的服务器</b>上：公司自有机器，或客户自己租的云主机（仍属私有化）</td><td>跑在<b>我们（厂商）侧的服务器</b>上</td></tr>
+        <tr><th scope="row">如何开始使用</th><td>由我们提供安装包与部署支持，在客户环境完成部署：先放隐藏密钥文件，再安装 ERP</td><td><b>开通账号即用</b></td></tr>
+        <tr><th scope="row">客户需要安装什么</th><td>在自己的服务器上放置密钥文件并安装 ERP；安装后<b>独立生成数据库文件</b></td><td>无需自己安装程序、密钥和数据库</td></tr>
+        <tr><th scope="row">密钥</th><td>运行前放置<b>隐藏密钥文件</b>（一般不可见），一机一密钥</td><td>不在客户机器上放置密钥文件</td></tr>
+        <tr><th scope="row">数据与备份</th><td>每天 <b>23:00</b> 自动备份为加密文件，与该机密钥绑定；拷到其他电脑是乱码，只能在装有对应密钥的那台服务器上打开</td><td>数据存储与日常备份由<b>厂商侧负责</b></td></tr>
+        <tr><th scope="row">计费方式</th><td>服务器或电脑由客户自行购买；<b>部署费 ¥8,000</b>（含 2 次同城上门）+ <b>管理费 ¥3,000/月</b>（不限人数，含每年 1 次同城上门）；外地交通费与住宿费客户承担</td><td><b>按月 / 年订阅</b>：5 人以内免费试用 3 个月，标准版 ¥780/月起</td></tr>
+        <tr><th scope="row">适合谁</th><td>希望系统与数据放在自己环境、自己掌握备份的企业</td><td>不想自建服务器、希望少运维、快速上线的中小企业</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price" class="pricing">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">PRICING</span>
+      <h2>明码标价，<span class="g">投入清清楚楚</span></h2>
+      <p class="lead">通用版订阅已包含维护、升级和服务，不再收其他费用。先免费试用 3 个月，满意再付费。</p>
+    </div>
+    <div class="price-grid one">
+      <div class="pcard hot reveal">
+        <div class="ph"><div><h3>在线订阅版 · 订阅</h3><div class="sub">基础款：采购、销售、库存、出纳、基础报表 · 按月/年订阅</div></div><span class="badge">推荐</span></div>
+        <table>
+          <thead><tr><th>版本</th><th>人数上限</th><th>价格</th></tr></thead>
+          <tbody>
+            <tr><td>试用版（基础款）</td><td>5 人以内</td><td class="hl">免费 3 个月</td></tr>
+            <tr><td>标准版（基础款）</td><td>5 人以内</td><td><span class="hl">¥780</span> /月<br><span style="font-size:11px;color:var(--dim)">¥9,360 /年</span></td></tr>
+            <tr><td>加强版（基础款）</td><td>15 人及以内</td><td><span class="hl">¥1,800</span> /月<br><span style="font-size:11px;color:var(--dim)">¥21,600 /年</span></td></tr>
+            <tr><td>增加账号</td><td>每加一人</td><td>¥300 /月</td></tr>
+          </tbody>
+        </table>
+        <div class="pf"><b>包含服务：</b>维护 · 升级 · 服务，不另收费</div>
+      </div>
+    </div>
+    <p class="placeholder-note" style="text-align:center;margin-top:22px">扩展模块（生产、委外、加工、OA（行政审批）、项目管理模块（Project Management））按项目报价，最终以评估后报价为准。</p>
+    <div class="price-cta reveal">
+      <span class="bn">零风险开始 · 5 人以内免费试用 3 个月</span>
+      <a class="btn btn-gold" href="#cta">立即申请免费试用 →</a>
+    </div>
+  </div>
+
+  </section>
+
+<!-- CTA / FREE TRIAL -->
+<section class="final" id="cta">
+  <div class="wrap">
+    <div class="trial-head reveal">
+      <span class="eyebrow">FREE TRIAL</span>
+      <h2><span class="th-line">免费试用 3 个月，</span><span class="g">先把管理跑起来</span></h2>
+      <p class="lead">零成本、零风险体验。留下联系方式，我们为你开通专属试用账号。</p>
+    </div>
+
+    <div class="trial-grid">
+      <!-- 申请表单 -->
+      <form class="trial-form reveal" id="trialForm" novalidate="">
+        <h3>申请免费试用</h3>
+        <p class="tf-sub">填写下方信息，1 个工作日内为你开通</p>
+        <div class="tf-row">
+          <div class="tf-field">
+            <label for="tf-name">联系人 <b>*</b></label>
+            <input id="tf-name" name="name" type="text" placeholder="怎么称呼您" required="">
+          </div>
+          <div class="tf-field">
+            <label for="tf-phone">手机号 <b>*</b></label>
+            <input id="tf-phone" name="phone" type="tel" inputmode="numeric" placeholder="方便我们联系您" required="">
+          </div>
+        </div>
+        <div class="tf-field">
+          <label for="tf-company">公司名称 <b>*</b></label>
+          <input id="tf-company" name="company" type="text" placeholder="您的公司或团队名称" required="">
+        </div>
+        <div class="tf-field">
+          <label for="tf-industry">所属行业</label>
+          <select id="tf-industry" name="industry">
+            <option value="">请选择（选填）</option>
+            <option value="制造">生产制造</option>
+            <option value="批发零售">批发零售</option>
+            <option value="电子科技">电子 / 科技</option>
+            <option value="贸易">贸易流通</option>
+            <option value="其他">其他行业</option>
+          </select>
+        </div>
+        <button class="btn btn-gold tf-submit" type="submit">立即申请免费试用 →</button>
+        <p class="tf-privacy">🔒 信息仅用于开通试用与方案沟通，我们不会向第三方透露</p>
+        <div class="tf-msg" id="tfMsg"></div>
+      </form>
+
+      <!-- 权益 + 流程 -->
+      <div class="trial-side">
+        <div class="trial-box reveal">
+          <span class="trial-badge">● 5 人以内 · 免费 3 个月</span>
+          <h4><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M12 2v14M7 9l5-5 5 5"></path></svg></span>试用期内你能得到什么</h4>
+          <ul class="t-perks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span><b>进销存核心功能全开放</b>：采购、销售、库存、出纳、基础报表一手掌握</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span>电脑用<b>网页</b>、手机在<b>微信公众号</b>里直接操作，业务消息推送到微信</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span><b>无需信用卡、无需付费</b>，到期自动停，绝不扣费</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg><span><b>专属顾问 1 对 1 指导</b>，帮你快速上手、导入数据</span></li>
+          </ul>
+        </div>
+        <div class="trial-box reveal">
+          <h4><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>3 步，今天就能用起来</h4>
+          <div class="t-steps">
+            <div class="t-step"><span class="sn">1</span><div><div class="st">留下联系方式</div><div class="sd">填完申请表单，1 个工作日内联系你</div></div></div>
+            <div class="t-step"><span class="sn">2</span><div><div class="st">开通试用账号</div><div class="sd">顾问帮你配置好系统、导入基础数据</div></div></div>
+            <div class="t-step"><span class="sn">3</span><div><div class="st">电脑网页 / 微信公众号开用</div><div class="sd">电脑用网页打开即操作；手机在微信公众号里操作，业务消息推送到微信</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 HH ERP · 中小企业经营管理系统｜私有化部署 / 在线订阅</div>
+    <div>私有化部署（On-Premise）　·　在线订阅版（SaaS）　·　标准版订阅　·　定制版交付</div>
+  </div>
+</footer>
+
+
+<script>
+// scroll progress
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+});
+// reveal on scroll
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(Math.min(i%4,3)*45)+'ms';
+  io.observe(el);
+});
+// 兜底：若某些元素因布局变化未进入视口，2.5 秒后强制显示，避免内容永久隐藏
+setTimeout(()=>{document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'))},2500);
+// menu
+const menu=document.getElementById('menu'),btn=document.getElementById('menuBtn');
+btn.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// free trial form
+const trialForm=document.getElementById('trialForm'),tfMsg=document.getElementById('tfMsg');
+if(trialForm){
+  trialForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const name=trialForm.elements.name.value.trim();
+    const phone=trialForm.elements.phone.value.trim();
+    const company=trialForm.elements.company.value.trim();
+    if(!name||!phone||!company){
+      tfMsg.style.background='rgba(255,107,129,.12)';
+      tfMsg.style.borderColor='rgba(255,107,129,.4)';
+      tfMsg.style.color='var(--red)';
+      tfMsg.textContent='请填写联系人、手机号和公司名称';
+      tfMsg.classList.add('show');
+      return;
+    }
+    if(!/^1\d{10}$/.test(phone.replace(/[\s-]/g,''))){
+      tfMsg.style.background='rgba(255,107,129,.12)';
+      tfMsg.style.borderColor='rgba(255,107,129,.4)';
+      tfMsg.style.color='var(--red)';
+      tfMsg.textContent='请填写有效的 11 位手机号';
+      tfMsg.classList.add('show');
+      return;
+    }
+    // ===== 接入真实接口的位置 =====
+    // 这里目前是演示提交。上线时把下面这段替换为真实提交：
+    //   fetch('你的接口地址',{method:'POST',headers:{'Content-Type':'application/json'},
+    //     body:JSON.stringify({name,phone,company,industry:trialForm.elements.industry.value})})
+    //     .then(r=>r.json()).then(()=>显示成功).catch(()=>显示失败);
+    // 也可以用表单服务（金数据/腾讯问卷/飞书表单）的 action 地址替换 form 的 action。
+    tfMsg.style.background='rgba(46,230,168,.12)';
+    tfMsg.style.borderColor='rgba(46,230,168,.35)';
+    tfMsg.style.color='var(--green)';
+    tfMsg.textContent='✓ 提交成功！我们将在 1 个工作日内联系你，开通试用账号。';
+    tfMsg.classList.add('show');
+    trialForm.querySelector('.tf-submit').disabled=true;
+    trialForm.querySelector('.tf-submit').textContent='已提交申请';
+  });
+}
+</script>
+
+
+</body></html>
