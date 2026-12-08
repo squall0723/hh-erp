@@ -651,3 +651,16 @@ footer{border-top:1px solid var(--border);padding:36px 0;color:var(--dim);font-s
   .dt-row span:nth-child(3),.dt-row span:nth-child(4){grid-column:span 1}
   .ub-head{flex-direction:column;align-items:flex-start}
 }
+
+/* 使用灵活：微信公众号移动端 / 推送 实机截图 */
+.wx-shots{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:56px;margin-top:52px}
+.wx-shot{margin:0;text-align:center}
+.wx-phone{position:relative;border-radius:38px;padding:10px;background:linear-gradient(160deg,#1b2440,#0a0f22);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(53,230,255,.08),0 0 60px rgba(91,140,255,.18)}
+.wx-phone img{display:block;width:100%;height:auto;border-radius:29px}
+.wx-shot figcaption{margin-top:22px;display:flex;flex-direction:column;gap:4px}
+.wx-k{font-size:12px;letter-spacing:.12em;color:var(--gold)}
+.wx-shot figcaption b{font-size:19px;color:#fff}
+.wx-shot figcaption span:last-child{font-size:14px;color:var(--muted)}
+.wx-note{text-align:center;margin-top:34px;color:var(--muted);font-size:15px}
+@media(max-width:760px){.wx-shots{grid-template-columns:minmax(0,360px);gap:44px}}
