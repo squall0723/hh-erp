@@ -43,31 +43,43 @@
     </div>
   </div>
 </header>
-<section id="cockpit">
+<div id="cockpit">
+<header class="hero sub-hero" id="cockpit-top">
   <div class="wrap">
-    <div class="core-grid">
-      <div>
-        <span class="eyebrow">01 · BOSS COCKPIT</span>
-        <h2>老板驾驶舱</h2>
-        <p class="lead">老板看完微信公众号推送后，打开的实时管理页。按顺序看清今天的<strong>销售 → 应收应付 → 库存 → 采购</strong>。</p>
-        <ul class="core-points">
-          <li>销售按天看：今天接了几单、出了多少货、金额多少</li>
-          <li>应收应付按预估付款日分段</li>
-          <li>库存看库龄，并单独看紧急采购库存、紧急委外库存</li>
-          <li>最后看今日采购单</li>
-        </ul>
-        <p style="margin-top:18px"><a class="btn btn-primary" href="#cockpit-detail">继续往下看</a></p>
+    <span class="eyebrow reveal">BOSS COCKPIT · 产品设想</span>
+    <h1 class="reveal">老板驾驶舱<span class="en grad-text">一块看板，看清四个方向</span></h1>
+    <p class="sub reveal"><b>老板驾驶舱</b>就是老板<b>看完微信公众号推送后打开的实时管理页</b>。流程照样推送（审批可不做）；点开后按顺序看清今天的<strong>销售 → 应收应付 → 库存 → 采购</strong>。</p>
+    <div class="cock-flow reveal">
+      <div class="cf-step">
+        <span class="cf-n">01</span>
+        <h4>公司流程发生</h4>
+        <p>采购、入库、出库、订单等</p>
       </div>
-      <div class="dev reveal">
-        <h4>一块看板，看清四个方向</h4>
-        <p>公司流程发生后，微信公众号把流程推给老板；老板再打开驾驶舱。数字和明细以驾驶舱页面为准，这里先放介绍。</p>
+      <div class="cf-arrow" aria-hidden="true">→</div>
+      <div class="cf-step">
+        <span class="cf-n">02</span>
+        <h4>微信公众号推送</h4>
+        <p>审批可以不做，流程照样推给老板</p>
+      </div>
+      <div class="cf-arrow" aria-hidden="true">→</div>
+      <div class="cf-step on">
+        <span class="cf-n">03</span>
+        <h4>打开老板驾驶舱</h4>
+        <p>销售 → 应收应付 → 库存 → 采购</p>
       </div>
     </div>
+    <div class="axis-row reveal">
+      <span class="ax"><b>1</b> 销售（按天）</span>
+      <span class="ax"><b>2</b> 应收应付</span>
+      <span class="ax"><b>3</b> 库存 / 紧急库存</span>
+      <span class="ax"><b>4</b> 采购</span>
+    </div>
+    <p class="cock-hint reveal">以下数字均为<strong>示意</strong>，用来说明老板会看到什么。</p>
   </div>
-</section>
-<!-- USAGE: 呈现方式（怎么用） -->
+</header>
 
-<div id="cockpit-detail"><section id="sales" class="cock-sec">
+<!-- 1. 销售 -->
+<section id="sales" class="cock-sec">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">01 · SALES</span>
@@ -301,7 +313,7 @@
     <div class="dev-row">
       <div class="dev reveal"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></div><h4>电脑 · 网页</h4><p>电脑上用网页打开 HH ERP，直接操作采购、销售、库存、出纳、基础报表</p></div>
       <div class="dev reveal"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></div><h4>手机 · 微信公众号 / 移动端入口</h4><p>手机上在微信公众号里打开「ERP移动端」，审批、库存查询、销售订单明细、出库记录随手查看，不用另装独立 App</p></div>
-      <div class="dev reveal"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div><h4>微信公众号推送</h4><p>采购订单、销售出库等公司流程都会推送到老板微信；审批可以不做，抄送推送照样送达。老板看完推送，可从手机端打开实时管理页。<a href="#cockpit-detail" style="color:var(--cyan)">老板驾驶舱 →</a></p></div>
+      <div class="dev reveal"><div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div><h4>微信公众号推送</h4><p>采购订单、销售出库等公司流程都会推送到老板微信；审批可以不做，抄送推送照样送达。老板看完推送，可从手机端打开实时管理页。<a href="#cockpit" style="color:var(--cyan)">老板驾驶舱 →</a></p></div>
     </div>
 
     <!-- 实机截图：微信公众号里的 ERP 移动端 + 服务号推送 -->
@@ -315,7 +327,7 @@
         <figcaption><span class="wx-k">实机截图 · 公众号推送</span><b>流程推送到微信</b><span>销售出库申请、采购订单等流程推送到微信，节点为「抄送给您」；审批可以不做，推送照样送达。</span></figcaption>
       </figure>
     </div>
-    <p class="wx-note reveal">老板看完公众号推送，可从手机端打开实时管理页。<a href="#cockpit-detail" style="color:var(--cyan)">老板驾驶舱 →</a></p>
+    <p class="wx-note reveal">老板看完公众号推送，可从手机端打开实时管理页。<a href="#cockpit" style="color:var(--cyan)">老板驾驶舱 →</a></p>
   </div>
 </section>
 
