@@ -51,7 +51,7 @@
 <header class="hero sub-hero" id="cockpit-top">
   <div class="wrap">
     <span class="eyebrow reveal">BOSS COCKPIT · 产品设想</span>
-    <h1 class="reveal">老板驾驶舱</h1>
+    <h1 class="reveal">老板驾驶舱<span class="en grad-text">一块看板，看清四个方向</span></h1>
 
   </div>
 </header>
@@ -61,8 +61,15 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">01 · SALES</span>
-      <h2>销售<span class="g">先看今天</span></h2>
-      <p class="lead">驾驶舱只按<strong>天</strong>看：今天接了几单、出了多少货、金额多少。点数字可下钻看当天明细。<span class="hint-inline">按月 / 按年另做报表，不进老板驾驶舱。</span></p>
+      <div class="sales-title-row">
+        <h2>销售<span class="g">先看今天</span></h2>
+        <div class="range-btns" role="group" aria-label="销售查看范围">
+          <button type="button" class="range-btn on" data-range="day" aria-pressed="true">按天看</button>
+          <button type="button" class="range-btn" data-range="month" aria-pressed="false">按月看</button>
+          <button type="button" class="range-btn" data-range="year" aria-pressed="false">按年看</button>
+        </div>
+      </div>
+      <p class="lead" id="sales-lead">看今天接了几单、出了多少货、金额多少。点数字可下钻看明细，也可以按月看、按年看。</p>
     </div>
 
     <div class="cock-panel sales-panel reveal">
@@ -625,4 +632,79 @@ salesCards.forEach(card=>{
   });
 });
 </script>
+
+<script>
+(function(){
+  const ranges={
+    day:{
+      title:'今日销售', chip:'按天 · 示意', date:'2026-12-08',
+      lead:'看今天接了几单、出了多少货、金额多少。点数字可下钻看明细，也可以按月看、按年看。',
+      ordersL:'今日接单', ordersV:'12 <small>笔</small>', ordersD:'金额 ¥186,400',
+      shipL:'今日出货', shipV:'9 <small>单</small>', shipD:'出货金额 ¥142,800',
+      profitL:'今日盈利', profitV:'¥38,620',
+      ordersH:'今日接单明细', shipH:'今日出货明细', profitH:'今日盈利提示',
+      profitMain:'今天出货盈利 <b>¥38,620</b>'
+    },
+    month:{
+      title:'本月销售', chip:'按月 · 示意', date:'2026-12',
+      lead:'看这个月接了几单、出了多少货、金额多少。点数字可下钻看明细。',
+      ordersL:'本月接单', ordersV:'186 <small>笔</small>', ordersD:'金额 ¥2,840,000',
+      shipL:'本月出货', shipV:'152 <small>单</small>', shipD:'出货金额 ¥2,360,000',
+      profitL:'本月盈利', profitV:'¥612,400',
+      ordersH:'本月接单明细', shipH:'本月出货明细', profitH:'本月盈利提示',
+      profitMain:'本月出货盈利 <b>¥612,400</b>'
+    },
+    year:{
+      title:'本年销售', chip:'按年 · 示意', date:'2026',
+      lead:'看今年接了几单、出了多少货、金额多少。点数字可下钻看明细。',
+      ordersL:'本年接单', ordersV:'2,140 <small>笔</small>', ordersD:'金额 ¥31,600,000',
+      shipL:'本年出货', shipV:'1,860 <small>单</small>', shipD:'出货金额 ¥28,400,000',
+      profitL:'本年盈利', profitV:'¥6,980,000',
+      ordersH:'本年接单明细', shipH:'本年出货明细', profitH:'本年盈利提示',
+      profitMain:'本年出货盈利 <b>¥6,980,000</b>'
+    }
+  };
+  const btns=document.querySelectorAll('.range-btn[data-range]');
+  const panel=document.querySelector('.sales-panel');
+  if(!panel || !btns.length) return;
+  const cards=panel.querySelectorAll('.kpi-card[data-panel]');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const r=ranges[btn.dataset.range];
+      if(!r) return;
+      btns.forEach(b=>{
+        const on=b===btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on?'true':'false');
+      });
+      const title=panel.querySelector('.cp-title');
+      const chip=panel.querySelector('.cp-chip');
+      const date=panel.querySelector('.cp-date');
+      const lead=document.getElementById('sales-lead');
+      if(title) title.textContent=r.title;
+      if(chip) chip.textContent=r.chip;
+      if(date) date.textContent=r.date;
+      if(lead) lead.textContent=r.lead;
+      cards.forEach(card=>{
+        const k=card.dataset.panel;
+        const l=card.querySelector('.kpi-l');
+        const v=card.querySelector('.kpi-v');
+        const d=card.querySelector('.kpi-d');
+        if(k==='orders'){ if(l) l.textContent=r.ordersL; if(v) v.innerHTML=r.ordersV; if(d) d.textContent=r.ordersD; }
+        if(k==='ship'){ if(l) l.textContent=r.shipL; if(v) v.innerHTML=r.shipV; if(d) d.textContent=r.shipD; }
+        if(k==='profit'){ if(l) l.textContent=r.profitL; if(v) v.textContent=r.profitV; }
+      });
+      const oh=document.querySelector('#drill-orders .drill-h');
+      const sh=document.querySelector('#drill-ship .drill-h');
+      const ph=document.querySelector('#drill-profit .drill-h');
+      if(oh) oh.innerHTML=r.ordersH+' <span>（示意）</span>';
+      if(sh) sh.innerHTML=r.shipH+' <span>（示意）</span>';
+      if(ph) ph.innerHTML=r.profitH+' <span>（示意）</span>';
+      const pm=document.querySelector('#drill-profit .pb-main');
+      if(pm) pm.innerHTML=r.profitMain;
+    });
+  });
+})();
+</script>
+
 </body></html>

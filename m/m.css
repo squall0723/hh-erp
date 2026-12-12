@@ -37,3 +37,11 @@ body.sheet-lock{overflow:hidden}
 #cockpit-top h1{margin-bottom:0}
 
 #cockpit #sales.cock-sec{padding-top:14px}
+
+.sales-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.range-btns{display:flex;gap:8px;flex-wrap:wrap}
+.range-btn{border:1px solid rgba(53,230,255,.45);background:rgba(53,230,255,.08);color:#d7f7ff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.range-btn.on{background:linear-gradient(135deg,#35e6ff,#5b8cff);color:#06101f;border-color:transparent}
+#cockpit-top.sub-hero{padding-bottom:0}
+#cockpit #sales.cock-sec{padding-top:10px}
+
