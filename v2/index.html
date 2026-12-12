@@ -64,7 +64,6 @@
       <div class="sales-title-row">
         <h2>销售<span class="g">先看今天</span></h2>
         <div class="range-btns" role="group" aria-label="销售查看范围">
-          <button type="button" class="range-btn on" data-range="day" aria-pressed="true">按天看</button>
           <button type="button" class="range-btn" data-range="month" aria-pressed="false">按月看</button>
           <button type="button" class="range-btn" data-range="year" aria-pressed="false">按年看</button>
         </div>
@@ -670,10 +669,12 @@ salesCards.forEach(card=>{
   const cards=panel.querySelectorAll('.kpi-card[data-panel]');
   btns.forEach(btn=>{
     btn.addEventListener('click',()=>{
-      const r=ranges[btn.dataset.range];
+      const again=btn.classList.contains('on');
+      const key=again ? 'day' : btn.dataset.range;
+      const r=ranges[key];
       if(!r) return;
       btns.forEach(b=>{
-        const on=b===btn;
+        const on=!again && b===btn;
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', on?'true':'false');
       });
