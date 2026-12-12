@@ -32,3 +32,6 @@ body.sheet-lock{overflow:hidden}
 .four a{min-height:132px;padding:16px 14px;border-radius:18px}
 .four a b{font-size:34px;margin-bottom:10px}
 .four a span{font-size:18px}
+
+#cockpit-top.sub-hero{padding:48px 0 16px}
+#cockpit-top h1{margin-bottom:0}
