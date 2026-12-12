@@ -593,6 +593,26 @@
               </tbody>
             </table>
           </div>
+          <div class="po-stack">
+            <div><span>序号</span><b>1</b></div>
+            <div><span>物料编码</span><b data-f="part"></b></div>
+            <div><span>物料名称</span><b data-f="mname"></b></div>
+            <div><span>品牌</span><b data-f="brand"></b></div>
+            <div><span>采购型号</span><b data-f="pmodel"></b></div>
+            <div><span>内部型号</span><b data-f="imodel"></b></div>
+            <div><span>封装</span><b data-f="pkg"></b></div>
+            <div><span>订单数量</span><b data-f="qty"></b></div>
+            <div><span>单位</span><b data-f="unit"></b></div>
+            <div><span>物料单价</span><b data-f="price"></b></div>
+            <div><span>单位1标准成本</span><b data-f="stdcost"></b></div>
+            <div><span>币种</span><b data-f="currency"></b></div>
+            <div><span>税率（%）</span><b data-f="tax"></b></div>
+            <div><span>订单数量2</span><b data-f="qty2"></b></div>
+            <div><span>单位2</span><b data-f="unit2"></b></div>
+            <div><span>物料单价2</span><b data-f="price2"></b></div>
+            <div><span>单位2标准成本</span><b data-f="stdcost2"></b></div>
+            <div><span>执行标准</span><b data-f="exec"></b></div>
+          </div>
           <div class="po-sec">费用列表</div>
           <div class="po-fee">暂无数据</div>
           <div class="po-total">金额总计（物料总价+参加对账费用）：<b data-f="amount"></b></div>
@@ -1120,7 +1140,8 @@ salesCards.forEach(card=>{
   ];
   let timer=null;
   let run=0;
-  function field(name){ return sheet.querySelector('[data-f="'+name+'"]'); }
+  function fields(name){ return [...sheet.querySelectorAll('[data-f="'+name+'"]')]; }
+  function field(name){ return fields(name)[0]; }
   function reset(){
     chat.innerHTML='';
     blank.classList.remove('hide');
@@ -1146,12 +1167,13 @@ salesCards.forEach(card=>{
   function typeInto(name, text, done){
     const el=field(name);
     if(!el){ done(); return; }
-    el.classList.add('filled');
+    const els=fields(name);
+    els.forEach(node=>node.classList.add('filled'));
     let i=0;
-    el.textContent='';
+    els.forEach(node=>node.textContent='');
     const tick=()=>{
       i++;
-      el.textContent=text.slice(0,i);
+      els.forEach(node=>node.textContent=text.slice(0,i));
       if(i<text.length) timer=setTimeout(tick, 45);
       else done();
     };
@@ -1175,10 +1197,10 @@ salesCards.forEach(card=>{
       }
       if(step.fills){
         step.fills.forEach(pair=>{
-          const el=field(pair[0]);
-          if(!el) return;
-          el.textContent=pair[1];
-          el.classList.add('filled');
+          fields(pair[0]).forEach(el=>{
+            el.textContent=pair[1];
+            el.classList.add('filled');
+          });
         });
         timer=setTimeout(next, 500);
         return;
