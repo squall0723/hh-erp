@@ -64,6 +64,7 @@
       <div class="sales-title-row">
         <h2>销售<span class="g">先看今天</span></h2>
         <div class="range-btns" role="group" aria-label="销售查看范围">
+          <button type="button" class="range-btn on" data-range="day" aria-pressed="true">按今天看</button>
           <button type="button" class="range-btn" data-range="month" aria-pressed="false">按月看</button>
           <button type="button" class="range-btn" data-range="year" aria-pressed="false">按年看</button>
         </div>
@@ -315,6 +316,7 @@
       <div class="sales-title-row">
         <h2>采购<span class="g">最后看今日采购单</span></h2>
         <div class="range-btns" role="group" aria-label="采购查看范围">
+          <button type="button" class="range-btn on" data-po-range="day" aria-pressed="true">按今天看</button>
           <button type="button" class="range-btn" data-po-range="month" aria-pressed="false">按月看</button>
           <button type="button" class="range-btn" data-po-range="year" aria-pressed="false">按年看</button>
         </div>
@@ -778,12 +780,11 @@ salesCards.forEach(card=>{
   const cards=panel.querySelectorAll('.kpi-card[data-panel]');
   btns.forEach(btn=>{
     btn.addEventListener('click',()=>{
-      const again=btn.classList.contains('on');
-      const key=again ? 'day' : btn.dataset.range;
+      const key=btn.dataset.range;
       const r=ranges[key];
       if(!r) return;
       btns.forEach(b=>{
-        const on=!again && b===btn;
+        const on=b===btn;
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', on?'true':'false');
       });
@@ -933,12 +934,11 @@ salesCards.forEach(card=>{
   const btns=document.querySelectorAll('#purchase .range-btn[data-po-range]');
   btns.forEach(btn=>{
     btn.addEventListener('click',()=>{
-      const again=btn.classList.contains('on');
-      const key=again ? 'day' : btn.dataset.poRange;
+      const key=btn.dataset.poRange;
       const r=ranges[key];
       if(!r) return;
       btns.forEach(b=>{
-        const on=!again && b===btn;
+        const on=b===btn;
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', on?'true':'false');
       });
