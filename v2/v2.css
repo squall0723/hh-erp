@@ -93,3 +93,5 @@
 .kpi-card.late .kpi-l{color:#ff8fa0}
 @media(max-width:980px){.sales-panel .kpi-row{grid-template-columns:1fr 1fr}}
 
+.purchase-panel .kpi-row{grid-template-columns:repeat(3,1fr)}
+@media(max-width:980px){.purchase-panel .kpi-row{grid-template-columns:1fr}}

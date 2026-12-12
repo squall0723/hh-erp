@@ -308,40 +308,74 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">04 · PURCHASE</span>
-      <h2>采购<span class="g">最后看今日采购单</span></h2>
-      <p class="lead">今天开了多少张采购单、金额多少；点进去看明细。付款安排见上方「应收应付」。</p>
+      <div class="sales-title-row">
+        <h2>采购<span class="g">最后看今日采购单</span></h2>
+        <div class="range-btns" role="group" aria-label="采购查看范围">
+          <button type="button" class="range-btn" data-po-range="month" aria-pressed="false">按月看</button>
+          <button type="button" class="range-btn" data-po-range="year" aria-pressed="false">按年看</button>
+        </div>
+      </div>
+      <p class="lead" id="po-lead">今天看申购单、采购单和紧急采购单。申购单是请老板批准要买的料，还没指定供应商，由采购部门指定。点进去看明细，也可以按月看、按年看。</p>
     </div>
 
     <div class="cock-panel purchase-panel reveal">
       <div class="cp-bar">
         <div class="cp-left">
           <span class="cp-dot gold"></span>
-          <span class="cp-title">今日采购</span>
-          <span class="cp-chip">示意</span>
+          <span class="cp-title" id="po-title">今日采购</span>
+          <span class="cp-chip" id="po-chip">按天 · 示意</span>
+        </div>
+        <div class="cp-right">
+          <span class="cp-date" id="po-date">2026-12-08</span>
         </div>
       </div>
-      <div class="kpi-row cols2">
-        <button type="button" class="kpi-card" id="poToggle" aria-pressed="true">
+      <div class="kpi-row">
+        <button type="button" class="kpi-card" data-po="req" aria-pressed="true">
+          <div class="kpi-l">今日申购单</div>
+          <div class="kpi-v">3 <small>张</small></div>
+          <div class="kpi-d">申请金额 ¥54,800</div>
+          <div class="kpi-link">点进去看申购单 →</div>
+        </button>
+        <button type="button" class="kpi-card" data-po="po" aria-pressed="false">
           <div class="kpi-l">今日采购单</div>
           <div class="kpi-v">7 <small>张</small></div>
           <div class="kpi-d">采购金额 ¥268,900</div>
           <div class="kpi-link">点进去看采购单 →</div>
         </button>
-        <div class="kpi-card static">
-          <div class="kpi-l">紧急相关</div>
-          <div class="kpi-v">2 <small>单</small></div>
-          <div class="kpi-d">含紧急采购 / 紧急委外</div>
-          <div class="kpi-link muted">入库后进入紧急库存</div>
+        <button type="button" class="kpi-card" data-po="urgent" aria-pressed="false">
+          <div class="kpi-l">今日紧急采购单</div>
+          <div class="kpi-v">2 <small>张</small></div>
+          <div class="kpi-d">紧急采购金额 ¥58,600</div>
+          <div class="kpi-link">点进去看紧急采购单 →</div>
+        </button>
+      </div>
+      <div class="drill" id="drill-req">
+        <div class="drill-h">今日申购单明细 <span>（示意）</span></div>
+        <div class="drill-table" id="req-table">
+          <div class="dt-row head"><span>申购单</span><span>物料</span><span>数量</span><span>供应商</span></div>
+          <div class="dt-row"><span>PR-1208-01</span><span>电阻 0402</span><span>100 颗</span><span>未指定</span></div>
+          <div class="dt-row"><span>PR-1208-02</span><span>电容 0603</span><span>200 颗</span><span>未指定</span></div>
+          <div class="dt-row"><span>PR-1208-03</span><span>连接器</span><span>50 个</span><span>未指定</span></div>
+          <div class="dt-row more"><span>合计 3 张</span><span></span><span>申请金额</span><span>¥54,800</span></div>
         </div>
       </div>
-      <div class="drill" id="drill-po">
+      <div class="drill hide" id="drill-po">
         <div class="drill-h">今日采购单明细 <span>（示意）</span></div>
-        <div class="drill-table">
+        <div class="drill-table" id="po-table">
           <div class="dt-row head"><span>采购单</span><span>供应商</span><span>金额</span><span>类型</span></div>
           <div class="dt-row"><span>PO-1208-01</span><span>盛达供货</span><span>¥86,000</span><span>常规</span></div>
-          <div class="dt-row"><span>PO-1208-02</span><span>迅科电子</span><span>¥42,500</span><span class="tag-u">紧急采购</span></div>
-          <div class="dt-row"><span>PO-1208-03</span><span>外协厂 A</span><span>¥31,200</span><span class="tag-u">紧急委外</span></div>
+          <div class="dt-row"><span>PO-1208-02</span><span>迅科电子</span><span>¥42,500</span><span>常规</span></div>
+          <div class="dt-row"><span>PO-1208-03</span><span>华宇电子</span><span>¥31,200</span><span>常规</span></div>
           <div class="dt-row more"><span>… 还有 4 张</span><span></span><span>合计 ¥268,900</span><span></span></div>
+        </div>
+      </div>
+      <div class="drill hide" id="drill-urgent">
+        <div class="drill-h">今日紧急采购单明细 <span>（示意）</span></div>
+        <div class="drill-table" id="urgent-table">
+          <div class="dt-row head"><span>采购单</span><span>供应商</span><span>金额</span><span>类型</span></div>
+          <div class="dt-row"><span>PO-1208-08</span><span>迅科电子</span><span>¥36,400</span><span class="tag-u">紧急采购</span></div>
+          <div class="dt-row"><span>PO-1208-09</span><span>盛达供货</span><span>¥22,200</span><span class="tag-u">紧急采购</span></div>
+          <div class="dt-row more"><span>合计 2 张</span><span></span><span>¥58,600</span><span></span></div>
         </div>
       </div>
     </div>
@@ -817,7 +851,7 @@ if(trialForm){
       profitMain:'本年出货盈利 <b>¥6,980,000</b>'
     }
   };
-  const btns=document.querySelectorAll('.range-btn[data-range]');
+  const btns=document.querySelectorAll('#sales .range-btn[data-range]');
   const panel=document.querySelector('.sales-panel');
   if(!panel || !btns.length) return;
   const cards=panel.querySelectorAll('.kpi-card[data-panel]');
@@ -881,6 +915,156 @@ salesCards.forEach(card=>{
     });
   });
 });
+</script>
+
+
+<script>
+(function(){
+  const panel=document.querySelector('.purchase-panel');
+  if(!panel) return;
+  const cards=panel.querySelectorAll('.kpi-card[data-po]');
+  const drills={
+    req:document.getElementById('drill-req'),
+    po:document.getElementById('drill-po'),
+    urgent:document.getElementById('drill-urgent')
+  };
+  cards.forEach(card=>{
+    card.addEventListener('click',()=>{
+      const key=card.dataset.po;
+      cards.forEach(c=>c.setAttribute('aria-pressed', c===card ? 'true':'false'));
+      Object.entries(drills).forEach(([k,el])=>{
+        if(!el) return;
+        el.classList.toggle('hide', k!==key);
+      });
+    });
+  });
+
+  const ranges={
+    day:{
+      title:'今日采购', chip:'按天 · 示意', date:'2026-12-08',
+      lead:'今天看申购单、采购单和紧急采购单。申购单是请老板批准要买的料，还没指定供应商，由采购部门指定。点进去看明细，也可以按月看、按年看。',
+      reqL:'今日申购单', reqV:'3 <small>张</small>', reqD:'申请金额 ¥54,800',
+      poL:'今日采购单', poV:'7 <small>张</small>', poD:'采购金额 ¥268,900',
+      urgentL:'今日紧急采购单', urgentV:'2 <small>张</small>', urgentD:'紧急采购金额 ¥58,600',
+      reqH:'今日申购单明细', poH:'今日采购单明细', urgentH:'今日紧急采购单明细',
+      reqRows:[
+        ['PR-1208-01','电阻 0402','100 颗','未指定'],
+        ['PR-1208-02','电容 0603','200 颗','未指定'],
+        ['PR-1208-03','连接器','50 个','未指定'],
+        ['合计 3 张','','申请金额','¥54,800']
+      ],
+      poRows:[
+        ['PO-1208-01','盛达供货','¥86,000','常规'],
+        ['PO-1208-02','迅科电子','¥42,500','常规'],
+        ['PO-1208-03','华宇电子','¥31,200','常规'],
+        ['… 还有 4 张','','合计 ¥268,900','']
+      ],
+      urgentRows:[
+        ['PO-1208-08','迅科电子','¥36,400','紧急采购'],
+        ['PO-1208-09','盛达供货','¥22,200','紧急采购'],
+        ['合计 2 张','','¥58,600','']
+      ]
+    },
+    month:{
+      title:'本月采购', chip:'按月 · 示意', date:'2026-12',
+      lead:'按月看时，申购单只保留还没变成采购单的；已经变成采购单的，放在采购单里。然后再看这个月的紧急采购单。',
+      reqL:'未转采购的申购单', reqV:'5 <small>张</small>', reqD:'还没变成采购单，申请金额 ¥86,200',
+      poL:'本月采购单', poV:'96 <small>张</small>', poD:'含已由申购转成的采购单，¥3,420,000',
+      urgentL:'本月紧急采购单', urgentV:'11 <small>张</small>', urgentD:'紧急采购金额 ¥286,000',
+      reqH:'未转采购的申购单明细', poH:'本月采购单明细', urgentH:'本月紧急采购单明细',
+      reqRows:[
+        ['PR-1126-04','电源芯片','80 颗','未指定'],
+        ['PR-1202-01','电感','120 颗','未指定'],
+        ['PR-1208-01','电阻 0402','100 颗','未指定'],
+        ['… 还有 2 张，均未转采购单','','申请金额','¥86,200']
+      ],
+      poRows:[
+        ['PO-1203-06','盛达供货','¥128,000','由申购转入'],
+        ['PO-1206-02','迅科电子','¥76,400','常规'],
+        ['PO-1208-01','华宇电子','¥86,000','常规'],
+        ['… 还有 93 张','','合计 ¥3,420,000','']
+      ],
+      urgentRows:[
+        ['PO-1204-11','迅科电子','¥48,000','紧急采购'],
+        ['PO-1207-03','盛达供货','¥31,500','紧急采购'],
+        ['… 还有 9 张','','合计 ¥286,000','']
+      ]
+    },
+    year:{
+      title:'本年采购', chip:'按年 · 示意', date:'2026',
+      lead:'按年看时，申购单只保留还没变成采购单的；已经变成采购单的，放在采购单里。然后再看今年的紧急采购单。',
+      reqL:'未转采购的申购单', reqV:'8 <small>张</small>', reqD:'还没变成采购单，申请金额 ¥132,000',
+      poL:'本年采购单', poV:'1,080 <small>张</small>', poD:'含已由申购转成的采购单，¥36,800,000',
+      urgentL:'本年紧急采购单', urgentV:'74 <small>张</small>', urgentD:'紧急采购金额 ¥2,140,000',
+      reqH:'未转采购的申购单明细', poH:'本年采购单明细', urgentH:'本年紧急采购单明细',
+      reqRows:[
+        ['PR-0918-02','晶振','60 颗','未指定'],
+        ['PR-1126-04','电源芯片','80 颗','未指定'],
+        ['PR-1208-01','电阻 0402','100 颗','未指定'],
+        ['… 还有 5 张，均未转采购单','','申请金额','¥132,000']
+      ],
+      poRows:[
+        ['PO-0312-08','盛达供货','¥210,000','由申购转入'],
+        ['PO-0819-04','迅科电子','¥96,000','常规'],
+        ['PO-1208-01','华宇电子','¥86,000','常规'],
+        ['… 还有 1,077 张','','合计 ¥36,800,000','']
+      ],
+      urgentRows:[
+        ['PO-0415-06','迅科电子','¥64,000','紧急采购'],
+        ['PO-1011-02','盛达供货','¥38,800','紧急采购'],
+        ['… 还有 72 张','','合计 ¥2,140,000','']
+      ]
+    }
+  };
+
+  function fill(id, head, rows, heads){
+    const box=document.getElementById(id);
+    const h=drills[id==='req-table'?'req':id==='po-table'?'po':'urgent'];
+    if(h){ const hh=h.querySelector('.drill-h'); if(hh) hh.innerHTML=head+' <span>（示意）</span>'; }
+    if(!box) return;
+    const html=['<div class="dt-row head">'+heads.map(x=>'<span>'+x+'</span>').join('')+'</div>'];
+    rows.forEach((r,i)=>{
+      const more=i===rows.length-1?' more':'';
+      html.push('<div class="dt-row'+more+'">'+r.map((x,j)=>'<span'+(j===3 && x==='紧急采购'?' class="tag-u"':'')+'>'+x+'</span>').join('')+'</div>');
+    });
+    box.innerHTML=html.join('');
+  }
+
+  const btns=document.querySelectorAll('#purchase .range-btn[data-po-range]');
+  btns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const again=btn.classList.contains('on');
+      const key=again ? 'day' : btn.dataset.poRange;
+      const r=ranges[key];
+      if(!r) return;
+      btns.forEach(b=>{
+        const on=!again && b===btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on?'true':'false');
+      });
+      const title=document.getElementById('po-title');
+      const chip=document.getElementById('po-chip');
+      const date=document.getElementById('po-date');
+      const lead=document.getElementById('po-lead');
+      if(title) title.textContent=r.title;
+      if(chip) chip.textContent=r.chip;
+      if(date) date.textContent=r.date;
+      if(lead) lead.textContent=r.lead;
+      cards.forEach(card=>{
+        const k=card.dataset.po;
+        const l=card.querySelector('.kpi-l');
+        const v=card.querySelector('.kpi-v');
+        const d=card.querySelector('.kpi-d');
+        if(k==='req'){ if(l) l.textContent=r.reqL; if(v) v.innerHTML=r.reqV; if(d) d.textContent=r.reqD; }
+        if(k==='po'){ if(l) l.textContent=r.poL; if(v) v.innerHTML=r.poV; if(d) d.textContent=r.poD; }
+        if(k==='urgent'){ if(l) l.textContent=r.urgentL; if(v) v.innerHTML=r.urgentV; if(d) d.textContent=r.urgentD; }
+      });
+      fill('req-table', r.reqH, r.reqRows, ['申购单','物料','数量','供应商']);
+      fill('po-table', r.poH, r.poRows, ['采购单','供应商','金额','类型']);
+      fill('urgent-table', r.urgentH, r.urgentRows, ['采购单','供应商','金额','类型']);
+    });
+  });
+})();
 </script>
 
 </body></html>
