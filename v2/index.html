@@ -444,37 +444,41 @@
 
 <section id="ai">
   <div class="wrap">
-    <div class="core-grid">
-      <div>
-        <span class="eyebrow">04 · AI</span>
-        <h2>AI 对话操作</h2>
-        <p class="lead">在对话框里用平常说话的方式办事。你说「下单」，AI 按单据页面一项项问清楚，填完后按公司规定核对，确认审批人之后才提交。</p>
-        <ul class="core-points">
-          <li>先问是采购订单还是销售订单</li>
-          <li>再问供应商、料号、数量和价格</li>
-          <li>料号说不全时，给出完整料号供选择</li>
-          <li>价格可选上次下单价，或系统标准价</li>
-          <li>核对无误后，说明第一、第二个审批人，确认后才下单</li>
-        </ul>
-        <p style="margin-top:18px"><a class="btn btn-primary" href="ai.html">看完整对话示例 →</a></p>
+    <div class="ai-copy">
+      <span class="eyebrow">04 · AI</span>
+      <h2>AI 对话操作</h2>
+      <p class="lead">不用逐格填写。你在对话框里说「下采购订单」，下面就出现一张空白采购订单。AI 按这张单要填的内容一项项问你，你答一项，单上对应的格子就填进去。料号只说了一半时，它会列出完整料号给你选。问完之后，这张采购订单就是通过对话填出来的。</p>
+      <ul class="core-points">
+        <li>说「下采购订单」，先出现一张空白采购订单</li>
+        <li>按供应商、料号、数量、价格一项项问</li>
+        <li>料号说不全时，给出完整料号供选择</li>
+        <li>每确认一项，采购订单上就填入一项</li>
+      </ul>
+    </div>
+
+    <div class="ai-demo" id="ai-demo">
+      <div class="chat ai-chat" aria-label="AI 对话示意">
+        <div class="chat-h">对话示意 <span>采购下单</span></div>
+        <div class="chat-b" id="ai-chat-b"></div>
       </div>
-      <div class="chat reveal" aria-label="AI 对话示意">
-        <div class="chat-h">AI 对话 · 采购下单示意</div>
-        <div class="chat-b">
-          <div class="bubble me"><small>你</small>下单</div>
-          <div class="bubble ai"><small>AI</small>你是要下采购订单，还是销售订单？</div>
-          <div class="bubble me"><small>你</small>下采购订单</div>
-          <div class="bubble ai"><small>AI</small>已打开采购下单页面。下单给哪家供应商？</div>
-          <div class="bubble me"><small>你</small>上次那家</div>
-          <div class="bubble ai"><small>AI</small>下单哪个料号？</div>
-          <div class="bubble me"><small>你</small>料号只说了一部分</div>
-          <div class="bubble ai"><small>AI</small>找到这些完整料号，请选一个：<div class="pick"><span>完整料号 A</span><span>完整料号 B</span></div></div>
+      <div class="po-stage">
+        <div class="po-blank" id="po-blank">说「下采购订单」后，这里出现空白采购订单</div>
+        <div class="po-sheet hide" id="po-sheet" aria-label="采购订单示意">
+          <div class="po-top"><b>采购订单</b><span>示意</span></div>
+          <div class="po-grid">
+            <label>供应商</label><div class="po-val" data-f="supplier"></div>
+            <label>料号</label><div class="po-val" data-f="part"></div>
+            <label>数量</label><div class="po-val" data-f="qty"></div>
+            <label>单价</label><div class="po-val" data-f="price"></div>
+            <label>金额</label><div class="po-val" data-f="amount"></div>
+          </div>
         </div>
       </div>
     </div>
-    <p class="note-demo">对话为介绍用示意，具体问法和对比项等你细化后再改。</p>
+    <p class="note-demo">下面的对话和采购订单会按步骤自动演示。<button type="button" class="ai-replay" id="ai-replay">再看一遍</button></p>
   </div>
 </section>
+
 <!-- FEATURES -->
 <section id="features">
   <div class="wrap">
@@ -956,6 +960,111 @@ salesCards.forEach(card=>{
       fill('urgent-table', r.urgentH, r.urgentRows, ['采购单','供应商','金额','类型']);
     });
   });
+})();
+</script>
+
+
+<script>
+(function(){
+  const chat=document.getElementById('ai-chat-b');
+  const blank=document.getElementById('po-blank');
+  const sheet=document.getElementById('po-sheet');
+  const replay=document.getElementById('ai-replay');
+  const demo=document.getElementById('ai-demo');
+  if(!chat || !sheet || !demo) return;
+  const steps=[
+    {who:'me', text:'下采购订单'},
+    {show:true},
+    {who:'ai', text:'已打开一张空白采购订单。下给哪家供应商？'},
+    {who:'me', text:'盛达供货'},
+    {fill:'supplier', text:'盛达供货'},
+    {who:'ai', text:'料号是哪个？'},
+    {who:'me', text:'0402'},
+    {who:'ai', text:'你只说了一部分。完整料号请选一个：', picks:['R0402-103','R0402-104']},
+    {who:'me', text:'R0402-103'},
+    {fill:'part', text:'R0402-103'},
+    {who:'ai', text:'数量是多少？'},
+    {who:'me', text:'1000'},
+    {fill:'qty', text:'1,000'},
+    {who:'ai', text:'价格用上次下单价，还是系统标准价？'},
+    {who:'me', text:'用上次下单价'},
+    {fill:'price', text:'¥0.12（上次下单价）'},
+    {fill:'amount', text:'¥120.00'},
+    {who:'ai', text:'采购订单已按刚才的对话填好。'}
+  ];
+  let timer=null;
+  let run=0;
+  function field(name){ return sheet.querySelector('[data-f="'+name+'"]'); }
+  function reset(){
+    chat.innerHTML='';
+    blank.classList.remove('hide');
+    sheet.classList.add('hide');
+    sheet.querySelectorAll('.po-val').forEach(el=>{ el.textContent=''; el.classList.remove('filled'); });
+  }
+  function addBubble(step){
+    const el=document.createElement('div');
+    el.className='bubble '+(step.who==='me'?'me':'ai');
+    const small=document.createElement('small');
+    small.textContent=step.who==='me'?'你':'AI';
+    el.appendChild(small);
+    el.appendChild(document.createTextNode(step.text));
+    if(step.picks){
+      const pick=document.createElement('div');
+      pick.className='pick';
+      step.picks.forEach(p=>{ const s=document.createElement('span'); s.textContent=p; pick.appendChild(s); });
+      el.appendChild(pick);
+    }
+    chat.appendChild(el);
+    chat.scrollTop=chat.scrollHeight;
+  }
+  function typeInto(name, text, done){
+    const el=field(name);
+    if(!el){ done(); return; }
+    el.classList.add('filled');
+    let i=0;
+    el.textContent='';
+    const tick=()=>{
+      i++;
+      el.textContent=text.slice(0,i);
+      if(i<text.length) timer=setTimeout(tick, 45);
+      else done();
+    };
+    tick();
+  }
+  function play(){
+    run++;
+    const mine=run;
+    if(timer) clearTimeout(timer);
+    reset();
+    let i=0;
+    const next=()=>{
+      if(mine!==run) return;
+      if(i>=steps.length) return;
+      const step=steps[i++];
+      if(step.show){
+        blank.classList.add('hide');
+        sheet.classList.remove('hide');
+        timer=setTimeout(next, 700);
+        return;
+      }
+      if(step.fill){
+        typeInto(step.fill, step.text, ()=>{ timer=setTimeout(next, 450); });
+        return;
+      }
+      addBubble(step);
+      timer=setTimeout(next, 900);
+    };
+    timer=setTimeout(next, 400);
+  }
+  if(replay) replay.addEventListener('click', play);
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ play(); io.disconnect(); }
+      });
+    }, {threshold:.35});
+    io.observe(demo);
+  } else play();
 })();
 </script>
 
