@@ -545,14 +545,57 @@
       <div class="po-stage">
         <div class="po-blank" id="po-blank">说「下采购订单」后，这里出现空白采购订单</div>
         <div class="po-sheet hide" id="po-sheet" aria-label="采购订单示意">
-          <div class="po-top"><b>采购订单</b><span>示意</span></div>
-          <div class="po-grid">
-            <label>供应商</label><div class="po-val" data-f="supplier"></div>
-            <label>料号</label><div class="po-val" data-f="part"></div>
-            <label>数量</label><div class="po-val" data-f="qty"></div>
-            <label>单价</label><div class="po-val" data-f="price"></div>
-            <label>金额</label><div class="po-val" data-f="amount"></div>
+          <div class="po-top"><b>采购订单新增</b><span>示意</span></div>
+          <div class="po-smart"><b>智能填单</b><span>输入供应商、型号、数量、单价/总价，系统查询供应商/物料档案并自动填入</span></div>
+          <div class="po-head">
+            <div class="po-f"><label>采购订单编号</label><div class="po-val" data-f="pono"></div></div>
+            <div class="po-f"><label>采购订单合同</label><div class="po-val" data-f="contract"></div></div>
+            <div class="po-f"><label>下单日期</label><div class="po-val" data-f="orderdate"></div></div>
+            <div class="po-f"><label>供应商</label><div class="po-val" data-f="supplier"></div></div>
+            <div class="po-f"><label>结算方式</label><div class="po-val" data-f="settle"></div></div>
+            <div class="po-f"><label>结算期限</label><div class="po-val" data-f="term"></div></div>
+            <div class="po-f"><label>合同签订日期</label><div class="po-val" data-f="signdate"></div></div>
+            <div class="po-f"><label>创建人</label><div class="po-val" data-f="creator"></div></div>
+            <div class="po-f"><label>操作人</label><div class="po-val" data-f="operator"></div></div>
+            <div class="po-f"><label>部门</label><div class="po-val" data-f="dept"></div></div>
+            <div class="po-f po-span2"><label>供应商销售联系</label><div class="po-val" data-f="contact"></div></div>
+            <div class="po-f po-wide"><label>收货地址</label><div class="po-val" data-f="addr"></div></div>
           </div>
+          <div class="po-sec">物料信息</div>
+          <div class="po-table-wrap">
+            <table class="po-lines">
+              <thead>
+                <tr>
+                  <th>序号</th><th>物料编码</th><th>物料名称</th><th>品牌</th><th>采购型号</th><th>内部型号</th><th>封装</th><th>订单数量</th><th>单位</th><th>物料单价</th><th>单位1标准成本</th><th>币种</th><th>税率（%）</th><th>订单数量2</th><th>单位2</th><th>物料单价2</th><th>单位2标准成本</th><th>执行标准</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td data-f="part"></td>
+                  <td data-f="mname"></td>
+                  <td data-f="brand"></td>
+                  <td data-f="pmodel"></td>
+                  <td data-f="imodel"></td>
+                  <td data-f="pkg"></td>
+                  <td data-f="qty"></td>
+                  <td data-f="unit"></td>
+                  <td data-f="price"></td>
+                  <td data-f="stdcost"></td>
+                  <td data-f="currency"></td>
+                  <td data-f="tax"></td>
+                  <td data-f="qty2"></td>
+                  <td data-f="unit2"></td>
+                  <td data-f="price2"></td>
+                  <td data-f="stdcost2"></td>
+                  <td data-f="exec"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="po-sec">费用列表</div>
+          <div class="po-fee">暂无数据</div>
+          <div class="po-total">金额总计（物料总价+参加对账费用）：<b data-f="amount"></b></div>
         </div>
       </div>
     </div>
@@ -1056,20 +1099,23 @@ salesCards.forEach(card=>{
     {who:'me', text:'下采购订单'},
     {show:true},
     {who:'ai', text:'已打开一张空白采购订单。下给哪家供应商？'},
-    {who:'me', text:'盛达供货'},
-    {fill:'supplier', text:'盛达供货'},
+    {who:'me', text:'芯弘微电子'},
+    {fill:'supplier', text:'芯弘微电子(深圳)有限公司 (XHW)'},
+    {fills:[['settle','款到发货'],['term','款到发货']]},
     {who:'ai', text:'料号是哪个？'},
-    {who:'me', text:'0402'},
-    {who:'ai', text:'你只说了一部分。完整料号请选一个：', picks:['R0402-103','R0402-104']},
-    {who:'me', text:'R0402-103'},
-    {fill:'part', text:'R0402-103'},
+    {who:'me', text:'C0905'},
+    {who:'ai', text:'你只说了一部分。完整料号请选：', picks:['C-C0905']},
+    {who:'me', text:'C-C0905'},
+    {fill:'part', text:'C-C0905'},
+    {fills:[['mname','芯片'],['brand','Brightchip'],['pmodel','BCC6055S'],['imodel','SUM6055KA6'],['pkg','SOT23-6'],['unit','颗'],['stdcost','0.1'],['currency','人民币 (RMB)'],['tax','13.0'],['qty2','-'],['unit2','-'],['price2','0'],['stdcost2','-'],['exec','单位1']]},
     {who:'ai', text:'数量是多少？'},
-    {who:'me', text:'1000'},
-    {fill:'qty', text:'1,000'},
-    {who:'ai', text:'价格用上次下单价，还是系统标准价？'},
-    {who:'me', text:'用上次下单价'},
-    {fill:'price', text:'¥0.12（上次下单价）'},
-    {fill:'amount', text:'¥120.00'},
+    {who:'me', text:'12000'},
+    {fill:'qty', text:'12,000'},
+    {who:'ai', text:'单价是多少？'},
+    {who:'me', text:'0.1'},
+    {fill:'price', text:'0.1'},
+    {fill:'amount', text:'1,200.00'},
+    {fills:[['pono','SUM-PO-XHW20261213-01'],['contract','SUM-PO-XHW20261210-1'],['orderdate','2026-12-10'],['signdate','2026-12-10'],['creator','ss.Sherry.Zhang'],['operator','Squall (ss.Squall)'],['dept','采购部门 (BM-01)'],['addr','上海市浦东新区高科东路777弄8号1203']]},
     {who:'ai', text:'采购订单已按刚才的对话填好。'}
   ];
   let timer=null;
@@ -1079,7 +1125,7 @@ salesCards.forEach(card=>{
     chat.innerHTML='';
     blank.classList.remove('hide');
     sheet.classList.add('hide');
-    sheet.querySelectorAll('.po-val').forEach(el=>{ el.textContent=''; el.classList.remove('filled'); });
+    sheet.querySelectorAll('[data-f]').forEach(el=>{ el.textContent=''; el.classList.remove('filled'); });
   }
   function addBubble(step){
     const el=document.createElement('div');
@@ -1125,6 +1171,16 @@ salesCards.forEach(card=>{
         blank.classList.add('hide');
         sheet.classList.remove('hide');
         timer=setTimeout(next, 700);
+        return;
+      }
+      if(step.fills){
+        step.fills.forEach(pair=>{
+          const el=field(pair[0]);
+          if(!el) return;
+          el.textContent=pair[1];
+          el.classList.add('filled');
+        });
+        timer=setTimeout(next, 500);
         return;
       }
       if(step.fill){
