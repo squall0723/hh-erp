@@ -45,3 +45,12 @@ body.sheet-lock{overflow:hidden}
 #cockpit-top.sub-hero{padding-bottom:0}
 #cockpit #sales.cock-sec{padding-top:10px}
 
+
+.ar-ap-title{margin:34px 0 0;font-size:26px;font-weight:850}
+.ar-ap-title + .buckets{margin-top:16px}
+.ap-buckets{grid-template-columns:repeat(6,1fr)}
+.bucket.prepay{border-color:rgba(255,200,87,.45)}
+.bucket.prepay h4{color:var(--gold)}
+@media(max-width:980px){.ap-buckets{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.ap-buckets{grid-template-columns:1fr 1fr}}
+

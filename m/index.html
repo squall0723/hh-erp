@@ -136,40 +136,81 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">02 · AR / AP</span>
-      <h2>应收应付<span class="g">按预估付款日分段</span></h2>
-      <p class="lead">从逾期最久到之后两个月，一行看完资金压力。</p>
+      <h2>应收应付<span class="g">分开看</span></h2>
+      <p class="lead">应收是别人该付给我们的，应付是我们该付给别人的。下面分成两块。</p>
     </div>
 
+    <h3 class="ar-ap-title reveal">应收</h3>
     <div class="buckets reveal">
       <div class="bucket over">
         <div class="b-n">01</div>
         <h4>逾期 ＞60 天</h4>
         <div class="b-amt">¥126,800</div>
-        <p>预估付款日已过 60 天以上</p>
+        <p>客户超过 60 天还没付</p>
       </div>
       <div class="bucket over soft">
         <div class="b-n">02</div>
         <h4>逾期 ≤60 天</h4>
         <div class="b-amt">¥84,200</div>
-        <p>已过期，但不超过 60 天</p>
+        <p>客户已过期，但不超过 60 天</p>
+      </div>
+      <div class="bucket">
+        <div class="b-n">03</div>
+        <h4>当月应收</h4>
+        <div class="b-amt">¥210,500</div>
+        <p>本月该收回的款</p>
+      </div>
+      <div class="bucket">
+        <div class="b-n">04</div>
+        <h4>下月应收</h4>
+        <div class="b-amt">¥156,000</div>
+        <p>下个月该收回的款</p>
+      </div>
+      <div class="bucket">
+        <div class="b-n">05</div>
+        <h4>下月以后应收</h4>
+        <div class="b-amt">¥98,400</div>
+        <p>下个月以后的应收</p>
+      </div>
+    </div>
+
+    <h3 class="ar-ap-title reveal">应付</h3>
+    <div class="buckets ap-buckets reveal">
+      <div class="bucket over">
+        <div class="b-n">01</div>
+        <h4>已过付款日 ＞30 天</h4>
+        <div class="b-amt">¥72,600</div>
+        <p>我们欠别人，已过约定付款日 30 天以上</p>
+      </div>
+      <div class="bucket over soft">
+        <div class="b-n">02</div>
+        <h4>已过付款日 ≤30 天</h4>
+        <div class="b-amt">¥48,300</div>
+        <p>我们欠别人，已过约定付款日，但不超过 30 天</p>
       </div>
       <div class="bucket">
         <div class="b-n">03</div>
         <h4>当月应付</h4>
         <div class="b-amt">¥210,500</div>
-        <p>预估付款日在本月</p>
+        <p>本月该付给别人的款</p>
       </div>
       <div class="bucket">
         <div class="b-n">04</div>
         <h4>下月应付</h4>
         <div class="b-amt">¥156,000</div>
-        <p>预估付款日在下个月</p>
+        <p>下个月该付给别人的款</p>
       </div>
       <div class="bucket">
         <div class="b-n">05</div>
         <h4>再下月应付</h4>
         <div class="b-amt">¥98,400</div>
-        <p>预估付款日在再下个月</p>
+        <p>再下个月该付给别人的款</p>
+      </div>
+      <div class="bucket prepay">
+        <div class="b-n">06</div>
+        <h4>预付款</h4>
+        <div class="b-amt">¥36,000</div>
+        <p>已申请或已付出的预付款</p>
       </div>
     </div>
 
@@ -178,11 +219,12 @@
       <ul>
         <li><b>采购入仓时：</b>可按入仓日期起算预估付款日。</li>
         <li><b>已做对账单：</b>再按对账单调整 / 估算。</li>
-        <li><b>预付款：</b>提交付款申请后即进入预付款相关分段（不必等审批），按「希望付款日期」归入对应档。</li>
+        <li><b>预付款：</b>单独列在应付这一块，不并进其他档。</li>
       </ul>
     </div>
   </div>
 </section>
+
 
 <!-- 3. 库存 -->
 <section id="inventory" class="cock-sec">
