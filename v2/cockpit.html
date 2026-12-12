@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HH ERP · 老板驾驶舱（产品设想）</title>
+<meta name="description" content="HH ERP 老板驾驶舱（产品设想）：看完微信公众号推送后打开的实时管理页。按天看销售，再看应收应付、紧急库存与今日采购。">
+<script>document.documentElement.classList.add('js-ready');</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M7 7v18M16 7v18M25 7v18M7 16h18"></path></svg></span>
+      <span class="brand-name"><span class="hh">HH</span><span class="erp">ERP</span></span>
+    </a>
+    <div class="menu" id="menu">
+      <a href="index.html#cockpit">老板驾驶舱</a>
+      <a href="index.html#wechat">全流程微信操作</a>
+      <a href="index.html#deploy">私有化部署</a>
+      <a href="index.html#ai">AI 对话操作</a>
+      <a href="index.html#features">功能模块</a>
+      <a href="index.html#editions">版本选择</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="on-premise.html">私有化部署（On-Premise）</a>
+      <a href="saas.html">在线订阅版（SaaS）</a>
+      <a class="btn btn-primary btn-sm" href="index.html#editions">选择版本</a>
+    </div>
+    <button class="menu-toggle" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero sub-hero" id="top">
+  <div class="wrap">
+    <div class="crumb reveal"><a href="index.html">新版首页</a><span>/</span>老板驾驶舱</div>
+    <span class="eyebrow reveal">BOSS COCKPIT · 产品设想</span>
+    <h1 class="reveal">老板驾驶舱<span class="en grad-text">一块看板，看清四个方向</span></h1>
+    <p class="sub reveal"><b>老板驾驶舱</b>就是老板<b>看完微信公众号推送后打开的实时管理页</b>。流程照样推送（审批可不做）；点开后按顺序看清今天的<strong>销售 → 应收应付 → 库存 → 采购</strong>。</p>
+    <div class="cock-flow reveal">
+      <div class="cf-step">
+        <span class="cf-n">01</span>
+        <h4>公司流程发生</h4>
+        <p>采购、入库、出库、订单等</p>
+      </div>
+      <div class="cf-arrow" aria-hidden="true">→</div>
+      <div class="cf-step">
+        <span class="cf-n">02</span>
+        <h4>微信公众号推送</h4>
+        <p>审批可以不做，流程照样推给老板</p>
+      </div>
+      <div class="cf-arrow" aria-hidden="true">→</div>
+      <div class="cf-step on">
+        <span class="cf-n">03</span>
+        <h4>打开老板驾驶舱</h4>
+        <p>销售 → 应收应付 → 库存 → 采购</p>
+      </div>
+    </div>
+    <div class="axis-row reveal">
+      <span class="ax"><b>1</b> 销售（按天）</span>
+      <span class="ax"><b>2</b> 应收应付</span>
+      <span class="ax"><b>3</b> 库存 / 紧急库存</span>
+      <span class="ax"><b>4</b> 采购</span>
+    </div>
+    <p class="cock-hint reveal">以下数字均为<strong>示意</strong>，用来说明老板会看到什么。</p>
+  </div>
+</header>
+
+<!-- 1. 销售 -->
+<section id="sales" class="cock-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">01 · SALES</span>
+      <h2>销售<span class="g">先看今天</span></h2>
+      <p class="lead">驾驶舱只按<strong>天</strong>看：今天接了几单、出了多少货、金额多少。点数字可下钻看当天明细。<span class="hint-inline">按月 / 按年另做报表，不进老板驾驶舱。</span></p>
+    </div>
+
+    <div class="cock-panel sales-panel reveal">
+      <div class="cp-bar">
+        <div class="cp-left">
+          <span class="cp-dot"></span>
+          <span class="cp-title">今日销售</span>
+          <span class="cp-chip">按天 · 示意</span>
+        </div>
+        <div class="cp-right">
+          <span class="cp-date">2026-12-08</span>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <button type="button" class="kpi-card" data-panel="orders" aria-pressed="true">
+          <div class="kpi-l">今日接单</div>
+          <div class="kpi-v">12 <small>笔</small></div>
+          <div class="kpi-d">金额 ¥186,400</div>
+          <div class="kpi-link">点进去看订单 →</div>
+        </button>
+        <button type="button" class="kpi-card" data-panel="ship">
+          <div class="kpi-l">今日出货</div>
+          <div class="kpi-v">9 <small>单</small></div>
+          <div class="kpi-d">出货金额 ¥142,800</div>
+          <div class="kpi-link">点进去看出货 →</div>
+        </button>
+        <button type="button" class="kpi-card gold" data-panel="profit">
+          <div class="kpi-l">今日盈利</div>
+          <div class="kpi-v">¥38,620</div>
+          <div class="kpi-d up">每笔出货利润可逐笔看</div>
+          <div class="kpi-link">点进去看盈利 →</div>
+        </button>
+      </div>
+
+      <div class="drill" id="drill-orders">
+        <div class="drill-h">今日接单明细 <span>（示意）</span></div>
+        <div class="drill-table">
+          <div class="dt-row head"><span>订单号</span><span>客户</span><span>金额</span><span>销售员</span></div>
+          <div class="dt-row"><span>SO-1208-01</span><span>华科电子</span><span>¥42,000</span><span>张敏</span></div>
+          <div class="dt-row"><span>SO-1208-02</span><span>捷达光电</span><span>¥28,600</span><span>李强</span></div>
+          <div class="dt-row"><span>SO-1208-03</span><span>明远科技</span><span>¥19,800</span><span>张敏</span></div>
+          <div class="dt-row more"><span>… 还有 9 笔</span><span></span><span>合计 ¥186,400</span><span></span></div>
+        </div>
+      </div>
+      <div class="drill hide" id="drill-ship">
+        <div class="drill-h">今日出货明细 <span>（示意）</span></div>
+        <div class="drill-table">
+          <div class="dt-row head"><span>出货单</span><span>客户</span><span>金额</span><span>利润</span></div>
+          <div class="dt-row"><span>DN-1208-01</span><span>华科电子</span><span>¥36,200</span><span class="pos">+¥9,840</span></div>
+          <div class="dt-row"><span>DN-1208-02</span><span>捷达光电</span><span>¥22,400</span><span class="pos">+¥5,120</span></div>
+          <div class="dt-row"><span>DN-1208-03</span><span>明远科技</span><span>¥18,000</span><span class="pos">+¥4,050</span></div>
+          <div class="dt-row more"><span>… 还有 6 单</span><span></span><span>合计 ¥142,800</span><span class="pos">盈利 ¥38,620</span></div>
+        </div>
+      </div>
+      <div class="drill hide" id="drill-profit">
+        <div class="drill-h">今日盈利提示 <span>（示意）</span></div>
+        <div class="profit-banner">
+          <div class="pb-main">今天出货盈利 <b>¥38,620</b></div>
+          <div class="pb-sub">9 笔出货均已算出单笔利润；点任意出货单可继续下钻成本与售价。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 应收应付 -->
+<section id="payable" class="cock-sec alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 · AR / AP</span>
+      <h2>应收应付<span class="g">按预估付款日分段</span></h2>
+      <p class="lead">从逾期最久到之后两个月，一行看完资金压力。</p>
+    </div>
+
+    <div class="buckets reveal">
+      <div class="bucket over">
+        <div class="b-n">01</div>
+        <h4>逾期 ＞60 天</h4>
+        <div class="b-amt">¥126,800</div>
+        <p>预估付款日已过 60 天以上</p>
+      </div>
+      <div class="bucket over soft">
+        <div class="b-n">02</div>
+        <h4>逾期 ≤60 天</h4>
+        <div class="b-amt">¥84,200</div>
+        <p>已过期，但不超过 60 天</p>
+      </div>
+      <div class="bucket">
+        <div class="b-n">03</div>
+        <h4>当月应付</h4>
+        <div class="b-amt">¥210,500</div>
+        <p>预估付款日在本月</p>
+      </div>
+      <div class="bucket">
+        <div class="b-n">04</div>
+        <h4>下月应付</h4>
+        <div class="b-amt">¥156,000</div>
+        <p>预估付款日在下个月</p>
+      </div>
+      <div class="bucket">
+        <div class="b-n">05</div>
+        <h4>再下月应付</h4>
+        <div class="b-amt">¥98,400</div>
+        <p>预估付款日在再下个月</p>
+      </div>
+    </div>
+
+    <div class="rule-card reveal">
+      <div class="rc-title">预估付款日怎么定</div>
+      <ul>
+        <li><b>采购入仓时：</b>可按入仓日期起算预估付款日。</li>
+        <li><b>已做对账单：</b>再按对账单调整 / 估算。</li>
+        <li><b>预付款：</b>提交付款申请后即进入预付款相关分段（不必等审批），按「希望付款日期」归入对应档。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 库存 -->
+<section id="inventory" class="cock-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">03 · INVENTORY</span>
+      <h2>库存<span class="g">库龄三档 + 紧急库存</span></h2>
+      <p class="lead">货放了多久，一眼分段；催货进来的货单独进<strong>紧急库存</strong>，并记下是谁要求的。</p>
+    </div>
+
+    <div class="seg-strip reveal">
+      <div class="seg">
+        <div class="seg-k">不满一年</div>
+        <div class="seg-v">¥2.48M</div>
+        <div class="seg-d">周转正常</div>
+      </div>
+      <div class="seg">
+        <div class="seg-k">1–2 年</div>
+        <div class="seg-v">¥620K</div>
+        <div class="seg-d">关注消化</div>
+      </div>
+      <div class="seg warn">
+        <div class="seg-k">＞2 年</div>
+        <div class="seg-v">¥186K</div>
+        <div class="seg-d">积压风险</div>
+      </div>
+      <div class="seg urgent">
+        <div class="seg-k">紧急库存</div>
+        <div class="seg-v">¥94K</div>
+        <div class="seg-d">催货入库未出</div>
+      </div>
+    </div>
+
+    <div class="urgent-block reveal">
+      <div class="ub-head">
+        <h3>紧急库存怎么记</h3>
+        <span class="ub-tag">入库必标记</span>
+      </div>
+      <div class="ub-grid">
+        <div class="ub-card">
+          <div class="ub-k">紧急采购库存</div>
+          <p>紧急采购入库时标记。记下<strong>谁要求的</strong>：对应销售员、对应客户。</p>
+        </div>
+        <div class="ub-card">
+          <div class="ub-k">紧急委外库存</div>
+          <p>紧急委外入库时标记（催货场景，可标「紧急委外」）。同样记下销售员与客户。</p>
+        </div>
+      </div>
+      <div class="ub-note"><b>委外单：</b>含委外出去的生产型号和数量。顶级催货入库时必须标清类型（紧急采购 / 紧急委外）+ 要求人。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 采购 -->
+<section id="purchase" class="cock-sec alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">04 · PURCHASE</span>
+      <h2>采购<span class="g">最后看今日采购单</span></h2>
+      <p class="lead">今天开了多少张采购单、金额多少；点进去看明细。付款安排见上方「应收应付」。</p>
+    </div>
+
+    <div class="cock-panel purchase-panel reveal">
+      <div class="cp-bar">
+        <div class="cp-left">
+          <span class="cp-dot gold"></span>
+          <span class="cp-title">今日采购</span>
+          <span class="cp-chip">示意</span>
+        </div>
+      </div>
+      <div class="kpi-row cols2">
+        <button type="button" class="kpi-card" id="poToggle" aria-pressed="true">
+          <div class="kpi-l">今日采购单</div>
+          <div class="kpi-v">7 <small>张</small></div>
+          <div class="kpi-d">采购金额 ¥268,900</div>
+          <div class="kpi-link">点进去看采购单 →</div>
+        </button>
+        <div class="kpi-card static">
+          <div class="kpi-l">紧急相关</div>
+          <div class="kpi-v">2 <small>单</small></div>
+          <div class="kpi-d">含紧急采购 / 紧急委外</div>
+          <div class="kpi-link muted">入库后进入紧急库存</div>
+        </div>
+      </div>
+      <div class="drill" id="drill-po">
+        <div class="drill-h">今日采购单明细 <span>（示意）</span></div>
+        <div class="drill-table">
+          <div class="dt-row head"><span>采购单</span><span>供应商</span><span>金额</span><span>类型</span></div>
+          <div class="dt-row"><span>PO-1208-01</span><span>盛达供货</span><span>¥86,000</span><span>常规</span></div>
+          <div class="dt-row"><span>PO-1208-02</span><span>迅科电子</span><span>¥42,500</span><span class="tag-u">紧急采购</span></div>
+          <div class="dt-row"><span>PO-1208-03</span><span>外协厂 A</span><span>¥31,200</span><span class="tag-u">紧急委外</span></div>
+          <div class="dt-row more"><span>… 还有 4 张</span><span></span><span>合计 ¥268,900</span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final" id="cta">
+  <div class="wrap">
+    <div class="final-inner reveal">
+      <span class="eyebrow">TWO EDITIONS</span>
+      <h2><span class="th-line">老板驾驶舱，</span><span class="g">两个版本都能用</span></h2>
+      <p class="lead">私有化部署和在线订阅版都支持电脑网页 + 微信公众号。点下面的按钮，分别了解两个版本。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="on-premise.html">了解私有化部署 →</a>
+        <a class="btn btn-gold" href="saas.html">了解在线订阅版 →</a>
+      </div>
+      <p class="placeholder-note">本页为产品设想说明（含示意数据），功能以正式版本为准。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 HH ERP · 中小企业经营管理系统｜私有化部署 / 在线订阅</div>
+    <div>私有化部署（On-Premise）　·　在线订阅版（SaaS）　·　标准版订阅　·　<a href="cockpit.html">老板驾驶舱</a></div>
+  </div>
+</footer>
+
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+});
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(Math.min(i%4,3)*45)+'ms';
+  io.observe(el);
+});
+setTimeout(()=>{document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'))},2500);
+const menu=document.getElementById('menu'),btn=document.getElementById('menuBtn');
+btn.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// sales drill mock
+const salesCards=document.querySelectorAll('.sales-panel .kpi-card[data-panel]');
+const drills={
+  orders:document.getElementById('drill-orders'),
+  ship:document.getElementById('drill-ship'),
+  profit:document.getElementById('drill-profit')
+};
+salesCards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    const key=card.dataset.panel;
+    salesCards.forEach(c=>c.setAttribute('aria-pressed', c===card ? 'true':'false'));
+    Object.entries(drills).forEach(([k,el])=>{
+      if(!el) return;
+      el.classList.toggle('hide', k!==key);
+    });
+  });
+});
+</script>
+
+</body></html>
