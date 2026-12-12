@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HH ERP · AI 对话操作</title>
+<meta name="description" content="HH ERP 老板驾驶舱（产品设想）：看完微信公众号推送后打开的实时管理页。按天看销售，再看应收应付、紧急库存与今日采购。">
+<script>document.documentElement.classList.add('js-ready');</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M7 7v18M16 7v18M25 7v18M7 16h18"></path></svg></span>
+      <span class="brand-name"><span class="hh">HH</span><span class="erp">ERP</span></span>
+    </a>
+    <div class="menu" id="menu">
+      <a href="index.html#cockpit">老板驾驶舱</a>
+      <a href="index.html#wechat">全流程微信操作</a>
+      <a href="index.html#deploy">私有化部署</a>
+      <a href="index.html#ai">AI 对话操作</a>
+      <a href="index.html#features">功能模块</a>
+      <a href="index.html#editions">版本选择</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="on-premise.html">私有化部署（On-Premise）</a>
+      <a href="saas.html">在线订阅版（SaaS）</a>
+      <a class="btn btn-primary btn-sm" href="index.html#editions">选择版本</a>
+    </div>
+    <button class="menu-toggle" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+
+<header class="hero sub-hero" id="top">
+  <div class="wrap">
+    <div class="crumb reveal"><a href="index.html">新版首页</a><span>/</span>AI 对话操作</div>
+    <span class="eyebrow reveal">AI</span>
+    <h1 class="reveal">AI 对话操作</h1>
+    <p class="sub reveal">用平常说话的方式下单。AI 按采购订单页面需要填写的内容，一项一项问你，核对并确认审批人之后才提交。</p>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <div class="chat reveal">
+      <div class="chat-h">采购下单对话示意</div>
+      <div class="chat-b">
+        <div class="bubble me"><small>你</small>下单</div>
+        <div class="bubble ai"><small>AI</small>你是要下采购订单，还是销售订单？</div>
+        <div class="bubble me"><small>你</small>下采购订单</div>
+        <div class="bubble ai"><small>AI</small>服务器上已打开采购下单页面。下单给哪家供应商？</div>
+        <div class="bubble me"><small>你</small>告诉 AI 是哪家供应商</div>
+        <div class="bubble ai"><small>AI</small>下单哪个料号？</div>
+        <div class="bubble me"><small>你</small>料号说得不完整</div>
+        <div class="bubble ai"><small>AI</small>我找到这些完整的对应料号，请选一个：<div class="pick"><span>完整料号 A</span><span>完整料号 B</span></div></div>
+        <div class="bubble me"><small>你</small>选完整料号 A</div>
+        <div class="bubble ai"><small>AI</small>下单数量是多少？</div>
+        <div class="bubble me"><small>你</small>告诉 AI 数量</div>
+        <div class="bubble ai"><small>AI</small>价格用上次下单价格，还是系统里的标准价？</div>
+        <div class="bubble me"><small>你</small>用上次下单价格</div>
+        <div class="bubble ai"><small>AI</small>表格已填写完毕，发给你确认。按公司规定的对比项核对，对比完全正确。是否进入审批流？第一个审批人、第二个审批人如下，请确认。</div>
+        <div class="bubble me"><small>你</small>确认</div>
+        <div class="bubble ai"><small>AI</small>好的，我就下单了。</div>
+      </div>
+    </div>
+    <p class="note-demo">以上为介绍示意。供应商、料号和审批人先用占位写法，等你细化后再换成正式内容。</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 HH ERP · 中小企业经营管理系统｜私有化部署 / 在线订阅</div>
+    <div>私有化部署（On-Premise）　·　在线订阅版（SaaS）　·　标准版订阅　·　<a href="cockpit.html">老板驾驶舱</a></div>
+  </div>
+</footer>
+
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+});
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(Math.min(i%4,3)*45)+'ms';
+  io.observe(el);
+});
+setTimeout(()=>{document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'))},2500);
+const menu=document.getElementById('menu'),btn=document.getElementById('menuBtn');
+btn.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// sales drill mock
+const salesCards=document.querySelectorAll('.sales-panel .kpi-card[data-panel]');
+const drills={
+  orders:document.getElementById('drill-orders'),
+  ship:document.getElementById('drill-ship'),
+  profit:document.getElementById('drill-profit')
+};
+salesCards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    const key=card.dataset.panel;
+    salesCards.forEach(c=>c.setAttribute('aria-pressed', c===card ? 'true':'false'));
+    Object.entries(drills).forEach(([k,el])=>{
+      if(!el) return;
+      el.classList.toggle('hide', k!==key);
+    });
+  });
+});
+</script>
+
+</body></html>
