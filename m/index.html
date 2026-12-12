@@ -424,7 +424,7 @@
             <tr><td>次年起</td><td>约 ¥36,000 /年</td></tr>
           </tbody>
         </table>
-        <div class="pf">具体费用以合同为准，欢迎<a href="#consult" style="color:var(--cyan)">咨询部署</a>。<br><span class="travel-note">上门说明：同城上门包含在部署费 / 管理费内；外地上门由客户承担交通费，如需住宿，住宿费也由客户承担。</span></div>
+        <div class="pf">具体费用以合同为准，欢迎<a href="#consult" data-sheet="consult" style="color:var(--cyan)">咨询部署</a>。<br><span class="travel-note">上门说明：同城上门包含在部署费 / 管理费内；外地上门由客户承担交通费，如需住宿，住宿费也由客户承担。</span></div>
       </div>
     </div>
   </div>
@@ -654,6 +654,28 @@
 </footer>
 
 
+
+<div class="sheet-mask" id="sheetMask"></div>
+<aside class="sheet" id="sheet-consult" role="dialog" aria-modal="true" aria-labelledby="consultTitle" hidden>
+  <button class="sheet-close" type="button" data-close aria-label="关闭">×</button>
+  <h3 id="consultTitle">咨询部署</h3>
+  <p>想把 HH ERP 装在自己的服务器上？告诉我们你的服务器环境和业务情况，我们帮你评估私有化部署方案。</p>
+  <p><a class="btn btn-primary" href="mailto:?subject=HH%20ERP%20%E7%A7%81%E6%9C%89%E5%8C%96%E9%83%A8%E7%BD%B2%E5%92%A8%E8%AF%A2">咨询部署 →</a></p>
+  <p class="placeholder-note">咨询入口暂为占位，上线前替换为正式联系方式。</p>
+</aside>
+<aside class="sheet" id="sheet-trial" role="dialog" aria-modal="true" aria-labelledby="trialTitle" hidden>
+  <button class="sheet-close" type="button" data-close aria-label="关闭">×</button>
+  <h3 id="trialTitle">免费试用</h3>
+  <p>在线订阅版可免费试用 3 个月，5 人以内。留下联系方式，我们为你开通试用账号。</p>
+  <form class="trial-form" id="trialForm" novalidate>
+    <div class="tf-field"><label for="tf-name">联系人</label><input id="tf-name" name="name" type="text" placeholder="怎么称呼您"></div>
+    <div class="tf-field"><label for="tf-phone">手机号</label><input id="tf-phone" name="phone" type="tel" placeholder="方便我们联系您"></div>
+    <div class="tf-field"><label for="tf-company">公司名称</label><input id="tf-company" name="company" type="text" placeholder="您的公司或团队名称"></div>
+    <button class="btn btn-gold tf-submit" type="submit">立即申请免费试用 →</button>
+    <div class="tf-msg" id="tfMsg"></div>
+  </form>
+</aside>
+
 <script>
 const bar=document.getElementById('progress');
 addEventListener('scroll',()=>{
@@ -680,7 +702,8 @@ function openSheet(name){
   const s=document.getElementById('sheet-'+name);
   if(!s) return;
   s.hidden=false;
-  requestAnimationFrame(()=>{s.classList.add('open');mask.classList.add('open')});
+  s.classList.add('open');
+  mask.classList.add('open');
   document.body.classList.add('sheet-lock');
 }
 document.querySelectorAll('[data-sheet]').forEach(el=>{
