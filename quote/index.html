@@ -13,6 +13,7 @@
       --line: #d5ddd8;
       --sand: #f7f4ee;
       --gold: #f3e6c4;
+      --input: #fff8e8;
       --paper: #fff;
       --page: #eef2f0;
     }
@@ -24,64 +25,11 @@
       font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       line-height: 1.5;
     }
-    .sheet {
-      width: min(1080px, calc(100% - 32px));
-      margin: 28px auto 48px;
-      background: var(--paper);
-      padding: 36px 40px 40px;
-      box-shadow: 0 10px 30px rgba(27, 58, 75, 0.08);
-    }
-    h1 { margin: 0; font-size: 28px; color: var(--navy); letter-spacing: 0.02em; }
-    .sub { margin: 6px 0 18px; color: var(--teal); font-size: 14px; }
-    .meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      background: var(--sand);
-      padding: 10px 14px;
-      margin-bottom: 22px;
-    }
-    .meta div { display: flex; gap: 12px; padding: 4px 0; font-size: 14px; }
-    .meta span { color: var(--muted); min-width: 5.5em; }
-    .meta strong { font-weight: 600; }
-    h2 {
-      margin: 22px 0 0;
-      background: var(--navy);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 8px 12px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: middle; }
-    th { background: var(--teal); color: #fff; font-weight: 600; text-align: center; }
-    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    td.ctr { text-align: center; white-space: nowrap; }
-    .total td { background: var(--gold); font-weight: 700; color: var(--navy); }
-    .muted { color: var(--muted); }
-    input.price {
-      width: 7.5em;
-      border: 1px solid #e2c98a;
-      background: #fff8e8;
-      padding: 4px 6px;
-      text-align: right;
-      font: inherit;
-    }
-    .notes { margin: 10px 0 0; padding: 0 0 0 1.2em; font-size: 13px; }
-    .notes li { margin: 4px 0; }
-    .sign {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 28px;
-      color: var(--muted);
-      font-size: 14px;
-    }
     .toolbar {
       width: min(1080px, calc(100% - 32px));
       margin: 18px auto 0;
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
     }
     button {
       border: 1px solid var(--navy);
@@ -91,33 +39,79 @@
       font: inherit;
       cursor: pointer;
     }
+    .sheet {
+      width: min(1080px, calc(100% - 32px));
+      margin: 16px auto 48px;
+      background: var(--paper);
+      padding: 36px 40px 40px;
+      box-shadow: 0 10px 30px rgba(27, 58, 75, 0.08);
+    }
+    h1 { margin: 0; font-size: 28px; color: var(--navy); }
+    .sub { margin: 6px 0 18px; color: var(--teal); font-size: 14px; }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--sand);
+      padding: 10px 14px;
+      margin-bottom: 22px;
+    }
+    .meta div { display: flex; gap: 12px; padding: 4px 0; font-size: 14px; }
+    .meta span { color: var(--muted); min-width: 5.5em; }
+    h2 {
+      margin: 22px 0 0;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 12px;
+    }
+    .hint { margin: 8px 0; color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: middle; }
+    th { background: var(--teal); color: #fff; font-weight: 600; text-align: center; }
+    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td.ctr { text-align: center; white-space: nowrap; }
+    .total td { background: var(--gold); font-weight: 700; color: var(--navy); }
+    select, input.price {
+      font: inherit;
+      border: 1px solid #e2c98a;
+      background: var(--input);
+      padding: 4px 6px;
+    }
+    input.price { width: 7.2em; text-align: right; }
+    .notes { margin: 10px 0 0; padding-left: 1.2em; font-size: 13px; }
+    .notes li { margin: 4px 0; }
+    .sign {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
     @media (max-width: 760px) {
       .sheet { width: calc(100% - 16px); margin: 12px auto 28px; padding: 20px 12px 24px; }
       h1 { font-size: 22px; }
       .meta { grid-template-columns: 1fr; }
       .table-wrap { overflow-x: auto; }
-      table { min-width: 720px; }
+      table { min-width: 760px; }
     }
     @media print {
       body { background: #fff; }
-      .toolbar { display: none; }
+      .toolbar, .hint { display: none; }
       .sheet { width: auto; margin: 0; box-shadow: none; padding: 0; }
-      input.price { border: 0; background: transparent; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <button type="button" onclick="window.print()">打印</button>
-  </div>
+  <div class="toolbar"><button type="button" onclick="window.print()">打印</button></div>
   <main class="sheet">
     <h1>HH ERP 私有化部署报价单</h1>
-    <p class="sub">基础款买断 · 定制款明码标价 · 首年含服务费，第二年起按年收取服务费</p>
+    <p class="sub">基础款买断 · 定制款和后来加单按明码标价计入软件价值 · 年服务费 = 软件价值 × 15%</p>
 
     <section class="meta">
       <div><span>报价单位</span><strong>HH ERP</strong></div>
       <div><span>客户名称</span><strong></strong></div>
-      <div><span>报价日期</span><strong>2026年12月15日</strong></div>
+      <div><span>报价日期</span><strong>2026年12月16日</strong></div>
       <div><span>报价编号</span><strong></strong></div>
       <div><span>部署方式</span><strong>私有化部署</strong></div>
       <div><span>使用人数</span><strong>不限人数</strong></div>
@@ -129,39 +123,31 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>序号</th><th>项目</th><th>内容说明</th><th>单位</th><th>数量</th><th>单价（元）</th><th>金额（元）</th><th>备注</th>
-          </tr>
+          <tr><th>序号</th><th>项目</th><th>内容说明</th><th>单位</th><th>数量</th><th>单价（元）</th><th>金额（元）</th><th>备注</th></tr>
         </thead>
         <tbody>
           <tr>
             <td class="ctr">1</td>
-            <td>软件授权</td>
-            <td>基础款软件。包含采购、销售、库存、出纳、基础报表。使用人数不限。</td>
-            <td class="ctr">套</td>
-            <td class="ctr">1</td>
-            <td class="num">25,870.00</td>
-            <td class="num">25,870.00</td>
-            <td>占基础款 65%</td>
+            <td>软件费用</td>
+            <td>基础款软件。包含采购、销售、库存、出纳、基础报表。使用人数不限。这是软件价值的起点。</td>
+            <td class="ctr">套</td><td class="ctr">1</td>
+            <td class="num">25,870.00</td><td class="num">25,870.00</td>
+            <td>占基础款 65%。不含部署费和首年服务费</td>
           </tr>
           <tr>
             <td class="ctr">2</td>
-            <td>部署实施</td>
-            <td>在客户自己的服务器上完成部署开通。</td>
-            <td class="ctr">项</td>
-            <td class="ctr">1</td>
-            <td class="num">7,960.00</td>
-            <td class="num">7,960.00</td>
+            <td>部署费用</td>
+            <td>在客户自己的服务器上完成部署开通。不计入软件价值。</td>
+            <td class="ctr">项</td><td class="ctr">1</td>
+            <td class="num">7,960.00</td><td class="num">7,960.00</td>
             <td>占基础款 20%</td>
           </tr>
           <tr>
             <td class="ctr">3</td>
             <td>首年服务费</td>
-            <td>首年服务费已包含在买断价内，首年不另收。</td>
-            <td class="ctr">年</td>
-            <td class="ctr">1</td>
-            <td class="num">5,970.00</td>
-            <td class="num">5,970.00</td>
+            <td>已包含在首年买断价内，首年不另收。不计入软件价值。</td>
+            <td class="ctr">年</td><td class="ctr">1</td>
+            <td class="num">5,970.00</td><td class="num">5,970.00</td>
             <td>占基础款 15%</td>
           </tr>
           <tr class="total">
@@ -173,93 +159,69 @@
       </table>
     </div>
 
-    <h2>二、定制款（明码标价，首年收取）</h2>
+    <h2>二、定制款与后来加单（明码标价，计入软件价值）</h2>
+    <p class="hint">在「选购」里选择首年或后来加单，并填写明码标价。软件价值和之后的年服务费会跟着更新。页面上的选择只在当前打开的页面里计算，不会改动已发布的报价。</p>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>序号</th><th>项目</th><th>内容说明</th><th>单位</th><th>数量</th><th>单价（元）</th><th>金额（元）</th><th>备注</th>
-          </tr>
+          <tr><th>序号</th><th>项目</th><th>内容说明</th><th>选购</th><th>数量</th><th>明码标价（元）</th><th>金额（元）</th><th>备注</th></tr>
         </thead>
-        <tbody id="custom-body">
-          <tr data-custom>
-            <td class="ctr">4</td><td>生产</td><td>已做好的扩展模块，按明码标价叠加。</td>
-            <td class="ctr">项</td><td class="ctr">1</td>
-            <td class="num muted">待报价</td>
-            <td class="num amt">待报价</td><td>明码标价待定</td>
-          </tr>
-          <tr data-custom>
-            <td class="ctr">5</td><td>委外</td><td>已做好的扩展模块，按明码标价叠加。</td>
-            <td class="ctr">项</td><td class="ctr">1</td>
-            <td class="num muted">待报价</td>
-            <td class="num amt">待报价</td><td>明码标价待定</td>
-          </tr>
-          <tr data-custom>
-            <td class="ctr">6</td><td>加工</td><td>已做好的扩展模块，按明码标价叠加。</td>
-            <td class="ctr">项</td><td class="ctr">1</td>
-            <td class="num muted">待报价</td>
-            <td class="num amt">待报价</td><td>明码标价待定</td>
-          </tr>
-          <tr data-custom>
-            <td class="ctr">7</td><td>OA（行政审批）</td><td>已做好的扩展模块，按明码标价叠加。</td>
-            <td class="ctr">项</td><td class="ctr">1</td>
-            <td class="num muted">待报价</td>
-            <td class="num amt">待报价</td><td>明码标价待定</td>
-          </tr>
-          <tr data-custom>
-            <td class="ctr">8</td><td>项目管理</td><td>已做好的扩展模块，按明码标价叠加。</td>
-            <td class="ctr">项</td><td class="ctr">1</td>
-            <td class="num muted">待报价</td>
-            <td class="num amt">待报价</td><td>明码标价待定</td>
-          </tr>
-          <tr data-custom>
-            <td class="ctr">9</td><td>其他定制</td><td>标准功能和已有模块之外的定制，按明码标价。</td>
-            <td class="ctr">项</td><td class="ctr">1</td>
-            <td class="num muted">待报价</td>
-            <td class="num amt">待报价</td><td>明码标价待定</td>
-          </tr>
-          <tr class="total">
-            <td colspan="6" style="text-align:right">定制款合计</td>
-            <td class="num" id="custom-total">待报价</td>
-            <td>未填写的项目不计入</td>
-          </tr>
+        <tbody id="custom">
         </tbody>
       </table>
     </div>
 
-    <h2>三、费用汇总</h2>
+    <h2>三、软件价值与费用汇总</h2>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>序号</th><th>项目</th><th>计算方式</th><th>金额（元）</th><th>付款时间</th>
-          </tr>
+          <tr><th>序号</th><th>项目</th><th>计算方式</th><th>金额（元）</th><th>说明</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="ctr">1</td><td>首年应付</td><td>基础款首年合计 + 定制款合计</td>
-            <td class="num" id="year1">¥39,800.00</td><td class="ctr">首年</td>
+            <td class="ctr">1</td><td>基础款软件费用</td>
+            <td>基础款 ¥39,800 × 65%。不含部署费用，也不含首年服务费</td>
+            <td class="num">¥25,870.00</td><td>软件价值的起点</td>
           </tr>
           <tr>
-            <td class="ctr">2</td><td>累计金额</td><td>基础款 + 定制款。作为第二年起服务费的计算基数</td>
-            <td class="num" id="accum">¥39,800.00</td><td class="ctr">—</td>
+            <td class="ctr">2</td><td>首年定制款</td>
+            <td>选购为「首年」且已填写明码标价的合计</td>
+            <td class="num" id="first-custom">¥0.00</td><td>首年收取</td>
           </tr>
           <tr>
-            <td class="ctr">3</td><td>第二年起每年服务费</td><td>累计金额 × 15%</td>
-            <td class="num" id="service">¥5,970.00</td><td class="ctr">从第二年开始，按年支付</td>
-          </tr>
-          <tr>
-            <td class="ctr">4</td><td>优惠</td><td>如有优惠，填写双方确认的优惠金额</td>
-            <td class="num">¥0.00</td>
-            <td class="ctr">—</td>
+            <td class="ctr">3</td><td>后来加单</td>
+            <td>选购为「后来加单」且已填写明码标价的合计</td>
+            <td class="num" id="later">¥0.00</td><td>加单时收取</td>
           </tr>
           <tr class="total">
-            <td class="ctr">5</td><td>首年应付（优惠后）</td><td>首年应付 − 优惠</td>
-            <td class="num" id="year1-net">¥39,800.00</td><td class="ctr">首年</td>
+            <td class="ctr">4</td><td>软件价值</td>
+            <td>基础款软件费用 + 首年定制款 + 后来加单</td>
+            <td class="num" id="software">¥25,870.00</td><td>累计形成的软件价值</td>
           </tr>
           <tr>
-            <td class="ctr">6</td><td>三年合计</td><td>首年应付 + 第2年服务费 + 第3年服务费，优惠前</td>
-            <td class="num" id="three">¥51,740.00</td><td>不含服务器、外地差旅</td>
+            <td class="ctr">5</td><td>首年应付</td>
+            <td>基础款首年合计 + 首年定制款。不含后来加单</td>
+            <td class="num" id="year1">¥39,800.00</td><td>首年买断，含当年服务费</td>
+          </tr>
+          <tr class="total">
+            <td class="ctr">6</td><td>第二年起每年服务费</td>
+            <td>软件价值 × 15%。软件价值不含部署费用和首年服务费</td>
+            <td class="num" id="service">¥3,880.50</td><td>从第二年开始，按年支付</td>
+          </tr>
+          <tr>
+            <td class="ctr">7</td><td>优惠</td>
+            <td>如有优惠，以双方确认的金额为准</td>
+            <td class="num">¥0.00</td><td>先按 0</td>
+          </tr>
+          <tr>
+            <td class="ctr">8</td><td>首年应付（优惠后）</td>
+            <td>首年应付 − 优惠</td>
+            <td class="num" id="year1-net">¥39,800.00</td><td>首年</td>
+          </tr>
+          <tr>
+            <td class="ctr">9</td><td>三年合计</td>
+            <td>首年应付 + 后来加单 + 两年服务费，优惠前。按当前已选项目计算</td>
+            <td class="num" id="three">¥47,561.00</td><td>不含服务器、外地差旅</td>
           </tr>
         </tbody>
       </table>
@@ -267,10 +229,11 @@
 
     <h2>四、报价说明</h2>
     <ol class="notes">
-      <li>本报价为私有化部署。系统和数据部署在客户自己的服务器上。服务器由客户自行购买，可以是自有机器，也可以是客户自己租的云主机。</li>
-      <li>基础款首年买断价为 ¥39,800。其中软件授权 65%，部署实施 20%，首年服务费 15%。首年服务费已包含在买断价内。</li>
-      <li>定制款按明码标价在首年收取，并计入之后每年服务费的计算基数。尚未定价的定制项目显示为待报价，确认后再填。</li>
-      <li>第二年起，每年服务费 =（基础款 ¥39,800 + 定制款明码标价合计）× 15%。</li>
+      <li>本报价为私有化部署。系统和数据部署在客户自己的服务器上。服务器由客户自行购买。</li>
+      <li>基础款首年买断价为 ¥39,800。其中软件费用 65% 为 ¥25,870，部署费用 20% 为 ¥7,960，首年服务费 15% 为 ¥5,970。首年服务费已包含在买断价内。</li>
+      <li>定制款可以在首年加入，也可以后来加单。选中并填写明码标价后，计入软件价值。</li>
+      <li>软件价值 = 基础款软件费用 ¥25,870 + 已选定制款明码标价 + 后来加单明码标价。软件价值不包含部署费用，也不包含首年服务费。</li>
+      <li>第二年起，每年服务费 = 软件价值 × 15%。后来加单后，软件价值增加，之后的年服务费按增加后的软件价值计算。</li>
       <li>外地上门的交通费由客户承担；如需住宿，住宿费也由客户承担。</li>
       <li>初始数据导入按导入的数据量另行评估，不包含在基础款 ¥39,800 内。</li>
       <li>如有优惠，以双方确认的金额为准。本单优惠金额先按 0 列示。</li>
@@ -282,6 +245,91 @@
       <div>客户确认（盖章）</div>
     </div>
   </main>
+  <script>
+    const items = [
+      ["4", "生产", "已做好的扩展模块。可选在首年加入，也可以后来加单。"],
+      ["5", "委外", "已做好的扩展模块。可选在首年加入，也可以后来加单。"],
+      ["6", "加工", "已做好的扩展模块。可选在首年加入，也可以后来加单。"],
+      ["7", "OA（行政审批）", "已做好的扩展模块。可选在首年加入，也可以后来加单。"],
+      ["8", "项目管理", "已做好的扩展模块。可选在首年加入，也可以后来加单。"],
+      ["9", "其他定制 1", "标准功能和已有模块之外的定制。"],
+      ["10", "其他定制 2", "后来加单也可以写在这一行。"],
+      ["11", "其他定制 3", "后来加单也可以写在这一行。"]
+    ];
+    const body = document.getElementById("custom");
+    items.forEach((item) => {
+      const tr = document.createElement("tr");
+      tr.dataset.custom = "1";
+      tr.innerHTML = `
+        <td class="ctr">${item[0]}</td>
+        <td>${item[1]}</td>
+        <td>${item[2]}</td>
+        <td class="ctr">
+          <select aria-label="${item[1]}选购">
+            <option>不选</option>
+            <option>首年</option>
+            <option>后来加单</option>
+          </select>
+        </td>
+        <td class="ctr">1</td>
+        <td class="num"><input class="price" inputmode="decimal" aria-label="${item[1]}明码标价" placeholder="待报价"></td>
+        <td class="num amt">—</td>
+        <td class="note">未选购</td>`;
+      body.appendChild(tr);
+    });
+    const total = document.createElement("tr");
+    total.className = "total";
+    total.innerHTML = `<td colspan="6" style="text-align:right">已选定制款合计（首年 + 后来加单）</td><td class="num" id="custom-total">¥0.00</td><td>未选或待报价的项目不计入</td>`;
+    body.appendChild(total);
 
+    const BASE = 39800;
+    const SOFTWARE = 25870;
+    const RATE = 0.15;
+    const money = (n) => "¥" + n.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function parseAmount(value) {
+      const text = String(value || "").replace(/[,，¥\s]/g, "");
+      if (!text) return null;
+      const n = Number(text);
+      return Number.isFinite(n) ? n : null;
+    }
+    function recalc() {
+      let first = 0, later = 0;
+      document.querySelectorAll("tr[data-custom]").forEach((row) => {
+        const choice = row.querySelector("select").value;
+        const price = parseAmount(row.querySelector("input").value);
+        const amt = row.querySelector(".amt");
+        const note = row.querySelector(".note");
+        if (choice === "不选") {
+          amt.textContent = "—";
+          note.textContent = "未选购";
+          return;
+        }
+        note.textContent = choice === "后来加单" ? "后来加单，加单时收取" : "首年收取";
+        if (price === null) {
+          amt.textContent = "待报价";
+          return;
+        }
+        amt.textContent = price.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (choice === "首年") first += price;
+        if (choice === "后来加单") later += price;
+      });
+      const software = SOFTWARE + first + later;
+      const year1 = BASE + first;
+      const service = software * RATE;
+      document.getElementById("custom-total").textContent = money(first + later);
+      document.getElementById("first-custom").textContent = money(first);
+      document.getElementById("later").textContent = money(later);
+      document.getElementById("software").textContent = money(software);
+      document.getElementById("year1").textContent = money(year1);
+      document.getElementById("service").textContent = money(service);
+      document.getElementById("year1-net").textContent = money(year1);
+      document.getElementById("three").textContent = money(year1 + later + service * 2);
+    }
+    document.querySelectorAll("select, input").forEach((el) => {
+      el.addEventListener("input", recalc);
+      el.addEventListener("change", recalc);
+    });
+    recalc();
+  </script>
 </body>
 </html>
