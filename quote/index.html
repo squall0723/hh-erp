@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HH ERP 私有化部署报价单</title>
+  <style>
+    :root {
+      --navy: #1b3a4b;
+      --teal: #1f6f6a;
+      --ink: #1c2830;
+      --muted: #5c6b73;
+      --line: #d5ddd8;
+      --sand: #f7f4ee;
+      --gold: #f3e6c4;
+      --paper: #fff;
+      --page: #eef2f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.5;
+    }
+    .sheet {
+      width: min(1080px, calc(100% - 32px));
+      margin: 28px auto 48px;
+      background: var(--paper);
+      padding: 36px 40px 40px;
+      box-shadow: 0 10px 30px rgba(27, 58, 75, 0.08);
+    }
+    h1 { margin: 0; font-size: 28px; color: var(--navy); letter-spacing: 0.02em; }
+    .sub { margin: 6px 0 18px; color: var(--teal); font-size: 14px; }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--sand);
+      padding: 10px 14px;
+      margin-bottom: 22px;
+    }
+    .meta div { display: flex; gap: 12px; padding: 4px 0; font-size: 14px; }
+    .meta span { color: var(--muted); min-width: 5.5em; }
+    .meta strong { font-weight: 600; }
+    h2 {
+      margin: 22px 0 0;
+      background: var(--navy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: middle; }
+    th { background: var(--teal); color: #fff; font-weight: 600; text-align: center; }
+    td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td.ctr { text-align: center; white-space: nowrap; }
+    .total td { background: var(--gold); font-weight: 700; color: var(--navy); }
+    .muted { color: var(--muted); }
+    input.price {
+      width: 7.5em;
+      border: 1px solid #e2c98a;
+      background: #fff8e8;
+      padding: 4px 6px;
+      text-align: right;
+      font: inherit;
+    }
+    .notes { margin: 10px 0 0; padding: 0 0 0 1.2em; font-size: 13px; }
+    .notes li { margin: 4px 0; }
+    .sign {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toolbar {
+      width: min(1080px, calc(100% - 32px));
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    button {
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      padding: 6px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    @media (max-width: 760px) {
+      .sheet { width: calc(100% - 16px); margin: 12px auto 28px; padding: 20px 12px 24px; }
+      h1 { font-size: 22px; }
+      .meta { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; }
+      table { min-width: 720px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .sheet { width: auto; margin: 0; box-shadow: none; padding: 0; }
+      input.price { border: 0; background: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">打印</button>
+  </div>
+  <main class="sheet">
+    <h1>HH ERP 私有化部署报价单</h1>
+    <p class="sub">基础款买断 · 定制款明码标价 · 首年含服务费，第二年起按年收取服务费</p>
+
+    <section class="meta">
+      <div><span>报价单位</span><strong>HH ERP</strong></div>
+      <div><span>客户名称</span><strong></strong></div>
+      <div><span>报价日期</span><strong>2026年12月15日</strong></div>
+      <div><span>报价编号</span><strong></strong></div>
+      <div><span>部署方式</span><strong>私有化部署</strong></div>
+      <div><span>使用人数</span><strong>不限人数</strong></div>
+      <div><span>授权方式</span><strong>首年买断，含当年服务费</strong></div>
+      <div><span>报价有效期</span><strong></strong></div>
+    </section>
+
+    <h2>一、基础款（私有化部署，首年买断）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th><th>项目</th><th>内容说明</th><th>单位</th><th>数量</th><th>单价（元）</th><th>金额（元）</th><th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ctr">1</td>
+            <td>软件授权</td>
+            <td>基础款软件。包含采购、销售、库存、出纳、基础报表。使用人数不限。</td>
+            <td class="ctr">套</td>
+            <td class="ctr">1</td>
+            <td class="num">25,870.00</td>
+            <td class="num">25,870.00</td>
+            <td>占基础款 65%</td>
+          </tr>
+          <tr>
+            <td class="ctr">2</td>
+            <td>部署实施</td>
+            <td>在客户自己的服务器上完成部署开通。</td>
+            <td class="ctr">项</td>
+            <td class="ctr">1</td>
+            <td class="num">7,960.00</td>
+            <td class="num">7,960.00</td>
+            <td>占基础款 20%</td>
+          </tr>
+          <tr>
+            <td class="ctr">3</td>
+            <td>首年服务费</td>
+            <td>首年服务费已包含在买断价内，首年不另收。</td>
+            <td class="ctr">年</td>
+            <td class="ctr">1</td>
+            <td class="num">5,970.00</td>
+            <td class="num">5,970.00</td>
+            <td>占基础款 15%</td>
+          </tr>
+          <tr class="total">
+            <td colspan="6" style="text-align:right">基础款首年合计</td>
+            <td class="num">¥39,800.00</td>
+            <td>买断价 ¥39,800，首年含服务费</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、定制款（明码标价，首年收取）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th><th>项目</th><th>内容说明</th><th>单位</th><th>数量</th><th>单价（元）</th><th>金额（元）</th><th>备注</th>
+          </tr>
+        </thead>
+        <tbody id="custom-body">
+          <tr data-custom>
+            <td class="ctr">4</td><td>生产</td><td>已做好的扩展模块，按明码标价叠加。</td>
+            <td class="ctr">项</td><td class="ctr">1</td>
+            <td class="num muted">待报价</td>
+            <td class="num amt">待报价</td><td>明码标价待定</td>
+          </tr>
+          <tr data-custom>
+            <td class="ctr">5</td><td>委外</td><td>已做好的扩展模块，按明码标价叠加。</td>
+            <td class="ctr">项</td><td class="ctr">1</td>
+            <td class="num muted">待报价</td>
+            <td class="num amt">待报价</td><td>明码标价待定</td>
+          </tr>
+          <tr data-custom>
+            <td class="ctr">6</td><td>加工</td><td>已做好的扩展模块，按明码标价叠加。</td>
+            <td class="ctr">项</td><td class="ctr">1</td>
+            <td class="num muted">待报价</td>
+            <td class="num amt">待报价</td><td>明码标价待定</td>
+          </tr>
+          <tr data-custom>
+            <td class="ctr">7</td><td>OA（行政审批）</td><td>已做好的扩展模块，按明码标价叠加。</td>
+            <td class="ctr">项</td><td class="ctr">1</td>
+            <td class="num muted">待报价</td>
+            <td class="num amt">待报价</td><td>明码标价待定</td>
+          </tr>
+          <tr data-custom>
+            <td class="ctr">8</td><td>项目管理</td><td>已做好的扩展模块，按明码标价叠加。</td>
+            <td class="ctr">项</td><td class="ctr">1</td>
+            <td class="num muted">待报价</td>
+            <td class="num amt">待报价</td><td>明码标价待定</td>
+          </tr>
+          <tr data-custom>
+            <td class="ctr">9</td><td>其他定制</td><td>标准功能和已有模块之外的定制，按明码标价。</td>
+            <td class="ctr">项</td><td class="ctr">1</td>
+            <td class="num muted">待报价</td>
+            <td class="num amt">待报价</td><td>明码标价待定</td>
+          </tr>
+          <tr class="total">
+            <td colspan="6" style="text-align:right">定制款合计</td>
+            <td class="num" id="custom-total">待报价</td>
+            <td>未填写的项目不计入</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>三、费用汇总</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th><th>项目</th><th>计算方式</th><th>金额（元）</th><th>付款时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ctr">1</td><td>首年应付</td><td>基础款首年合计 + 定制款合计</td>
+            <td class="num" id="year1">¥39,800.00</td><td class="ctr">首年</td>
+          </tr>
+          <tr>
+            <td class="ctr">2</td><td>累计金额</td><td>基础款 + 定制款。作为第二年起服务费的计算基数</td>
+            <td class="num" id="accum">¥39,800.00</td><td class="ctr">—</td>
+          </tr>
+          <tr>
+            <td class="ctr">3</td><td>第二年起每年服务费</td><td>累计金额 × 15%</td>
+            <td class="num" id="service">¥5,970.00</td><td class="ctr">从第二年开始，按年支付</td>
+          </tr>
+          <tr>
+            <td class="ctr">4</td><td>优惠</td><td>如有优惠，填写双方确认的优惠金额</td>
+            <td class="num">¥0.00</td>
+            <td class="ctr">—</td>
+          </tr>
+          <tr class="total">
+            <td class="ctr">5</td><td>首年应付（优惠后）</td><td>首年应付 − 优惠</td>
+            <td class="num" id="year1-net">¥39,800.00</td><td class="ctr">首年</td>
+          </tr>
+          <tr>
+            <td class="ctr">6</td><td>三年合计</td><td>首年应付 + 第2年服务费 + 第3年服务费，优惠前</td>
+            <td class="num" id="three">¥51,740.00</td><td>不含服务器、外地差旅</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>四、报价说明</h2>
+    <ol class="notes">
+      <li>本报价为私有化部署。系统和数据部署在客户自己的服务器上。服务器由客户自行购买，可以是自有机器，也可以是客户自己租的云主机。</li>
+      <li>基础款首年买断价为 ¥39,800。其中软件授权 65%，部署实施 20%，首年服务费 15%。首年服务费已包含在买断价内。</li>
+      <li>定制款按明码标价在首年收取，并计入之后每年服务费的计算基数。尚未定价的定制项目显示为待报价，确认后再填。</li>
+      <li>第二年起，每年服务费 =（基础款 ¥39,800 + 定制款明码标价合计）× 15%。</li>
+      <li>外地上门的交通费由客户承担；如需住宿，住宿费也由客户承担。</li>
+      <li>初始数据导入按导入的数据量另行评估，不包含在基础款 ¥39,800 内。</li>
+      <li>如有优惠，以双方确认的金额为准。本单优惠金额先按 0 列示。</li>
+      <li>最终费用以双方签订的合同为准。</li>
+    </ol>
+
+    <div class="sign">
+      <div>报价单位（盖章）</div>
+      <div>客户确认（盖章）</div>
+    </div>
+  </main>
+
+</body>
+</html>
