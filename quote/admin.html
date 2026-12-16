@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ERP报价单后台</title>
+  <style>
+    :root { --navy:#1b3a4b; --teal:#1f6f6a; --ink:#1c2830; --muted:#5c6b73; --line:#d5ddd8; --input:#fff4cc; --page:#eef2f0; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--page); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; }
+    main { width:min(1100px, calc(100% - 32px)); margin:22px auto 48px; background:#fff; padding:24px; box-shadow:0 10px 30px rgba(27,58,75,.08); }
+    h1 { margin:0 0 6px; color:var(--navy); font-size:26px; }
+    h2 { margin:22px 0 8px; color:var(--navy); font-size:18px; }
+    p { color:var(--muted); }
+    label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+    input, textarea, select { font:inherit; border:1px solid #e2c98a; background:var(--input); padding:6px 8px; width:100%; }
+    textarea { min-height:72px; resize:vertical; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border:1px solid var(--line); padding:6px; vertical-align:middle; }
+    th { background:var(--teal); color:#fff; }
+    .bar { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    button, a.btn { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; }
+    button.primary { background:var(--navy); color:#fff; }
+    #status { margin-top:10px; color:var(--teal); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } main { width:calc(100% - 16px); padding:14px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ERP报价单后台</h1>
+    <p>在这里改 ERP报价单 的标题、私有化部署内容、价格、默认是否打开和折扣。保存后，用「预览报价单」查看效果。</p>
+    <label for="title">页面标题</label>
+    <input id="title">
+    <label for="subtitle">副标题</label>
+    <input id="subtitle">
+    <label for="quoteDate">报价日期</label>
+    <input id="quoteDate">
+    <label for="servicePercent">服务费比例（%）</label>
+    <input id="servicePercent">
+    <label for="note">说明</label>
+    <textarea id="note"></textarea>
+    <label for="footerNote">底部说明</label>
+    <textarea id="footerNote"></textarea>
+
+    <h2>软件费用</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th>内容</th><th>默认</th><th>原价（元）</th><th>折扣率</th><th>备注</th><th></th></tr></thead>
+        <tbody id="software"></tbody>
+      </table>
+    </div>
+    <div class="bar"><button type="button" id="add-soft">增加软件项目</button></div>
+
+    <h2>部署费用</h2>
+    <div id="deploy"></div>
+    <h2>数据导入</h2>
+    <div id="import"></div>
+    <h2>服务费</h2>
+    <table>
+      <thead><tr><th>项目</th><th>默认</th><th>折扣率</th><th>备注</th></tr></thead>
+      <tbody id="service"></tbody>
+    </table>
+
+    <div class="bar">
+      <button type="button" class="primary" id="save">保存设置</button>
+      <a class="btn" id="preview" href="erp-quote.html?preview=1" target="_blank">预览报价单</a>
+      <a class="btn" href="erp-quote.html" target="_blank">打开已发布的 ERP报价单</a>
+      <button type="button" id="download">下载配置文件</button>
+    </div>
+    <p id="status"></p>
+  </main>
+  <script>
+    let cfg = null;
+    const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+    function onSelect(on, attr) {
+      return `<select ${attr}><option value="打开" ${on ? "selected" : ""}>打开</option><option value="关闭" ${on ? "" : "selected"}>关闭</option></select>`;
+    }
+    function renderSoftware() {
+      document.getElementById("software").innerHTML = cfg.software.map((st, i) => `<tr>
+        <td><input data-soft="${i}" data-k="name" value="${esc(st.name)}"></td>
+        <td><input data-soft="${i}" data-k="detail" value="${esc(st.detail)}"></td>
+        <td>${onSelect(st.on, `data-soft="${i}" data-k="on"`)}</td>
+        <td><input data-soft="${i}" data-k="price" value="${esc(st.price)}"></td>
+        <td><input data-soft="${i}" data-k="rate" value="${esc(st.rate)}"></td>
+        <td><input data-soft="${i}" data-k="remark" value="${esc(st.remark)}"></td>
+        <td><button type="button" data-del="${i}">删除</button></td>
+      </tr>`).join("");
+    }
+    function oneBlock(obj, prefix) {
+      return `<div class="grid">
+        <div><label>项目</label><input data-one="${prefix}" data-k="name" value="${esc(obj.name)}"></div>
+        <div><label>内容</label><input data-one="${prefix}" data-k="detail" value="${esc(obj.detail)}"></div>
+        <div><label>默认</label>${onSelect(obj.on, `data-one="${prefix}" data-k="on"`)}</div>
+        <div><label>原价（元）</label><input data-one="${prefix}" data-k="price" value="${esc(obj.price)}"></div>
+        <div><label>折扣率</label><input data-one="${prefix}" data-k="rate" value="${esc(obj.rate)}"></div>
+        <div><label>备注</label><input data-one="${prefix}" data-k="remark" value="${esc(obj.remark)}"></div>
+      </div>`;
+    }
+    function renderService() {
+      document.getElementById("service").innerHTML = cfg.service.map((st, i) => `<tr>
+        <td><input data-svc="${i}" data-k="name" value="${esc(st.name)}"></td>
+        <td>${onSelect(st.on, `data-svc="${i}" data-k="on"`)}</td>
+        <td><input data-svc="${i}" data-k="rate" value="${esc(st.rate)}"></td>
+        <td><input data-svc="${i}" data-k="remark" value="${esc(st.remark)}"></td>
+      </tr>`).join("");
+    }
+    function fill() {
+      document.getElementById("title").value = cfg.title || "";
+      document.getElementById("subtitle").value = cfg.subtitle || "";
+      document.getElementById("quoteDate").value = cfg.quoteDate || "";
+      document.getElementById("servicePercent").value = cfg.servicePercent ?? 15;
+      document.getElementById("note").value = cfg.note || "";
+      document.getElementById("footerNote").value = cfg.footerNote || "";
+      renderSoftware();
+      document.getElementById("deploy").innerHTML = oneBlock(cfg.deploy, "deploy");
+      document.getElementById("import").innerHTML = oneBlock(cfg.dataImport, "dataImport");
+      renderService();
+    }
+    function collect() {
+      cfg.title = document.getElementById("title").value;
+      cfg.subtitle = document.getElementById("subtitle").value;
+      cfg.quoteDate = document.getElementById("quoteDate").value;
+      cfg.servicePercent = document.getElementById("servicePercent").value;
+      cfg.note = document.getElementById("note").value;
+      cfg.footerNote = document.getElementById("footerNote").value;
+      document.querySelectorAll("[data-soft]").forEach(el => {
+        const st = cfg.software[Number(el.dataset.soft)];
+        st[el.dataset.k] = el.dataset.k === "on" ? el.value === "打开" : el.value;
+      });
+      document.querySelectorAll("[data-one]").forEach(el => {
+        const obj = cfg[el.dataset.one];
+        obj[el.dataset.k] = el.dataset.k === "on" ? el.value === "打开" : el.value;
+      });
+      document.querySelectorAll("[data-svc]").forEach(el => {
+        const st = cfg.service[Number(el.dataset.svc)];
+        st[el.dataset.k] = el.dataset.k === "on" ? el.value === "打开" : el.value;
+      });
+    }
+    document.addEventListener("click", e => {
+      if (e.target.id === "add-soft") {
+        collect();
+        cfg.software.push({ name:"新项目", detail:"", on:false, price:"", rate:"100%", remark:"" });
+        renderSoftware();
+      }
+      if (e.target.dataset.del != null) {
+        collect();
+        cfg.software.splice(Number(e.target.dataset.del), 1);
+        renderSoftware();
+      }
+    });
+    document.getElementById("save").addEventListener("click", () => {
+      collect();
+      localStorage.setItem("erp-quote-config", JSON.stringify(cfg));
+      document.getElementById("status").textContent = "已保存在这个浏览器。预览报价单会显示刚改的内容。已发布链接仍显示网站上的配置，要让所有人看到，需要把配置发布上去。";
+    });
+    document.getElementById("download").addEventListener("click", () => {
+      collect();
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type:"application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    async function start() {
+      const local = localStorage.getItem("erp-quote-config");
+      if (local) {
+        cfg = JSON.parse(local);
+      } else {
+        const res = await fetch("config.json", { cache:"no-store" });
+        cfg = await res.json();
+      }
+      fill();
+    }
+    start();
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "title": "ERP报价单",
+  "subtitle": "软件费用、部署费用、数据导入、三年服务费分开计算。打开的项目才计入合计。",
+  "note": "黄色格子可填。选购选「打开」才计入对应小计。折扣率 100% 为不打折，60% 为六折，也可直接填 60。每年服务费 = 已打开软件的原价合计 × 15%，再按该年折扣率折算。部署选「关闭」表示客户自行安装，部署费不计。数据导入按导入的数据量评估，默认关闭，打开并填上原价后才计入合计。",
+  "footerNote": "附加软件和定制软件的原价目前留空，填上并打开后，会计入软件价格，并带动三年服务费一起变化。",
+  "quoteDate": "2026年12月16日",
+  "servicePercent": 15,
+  "software": [
+    {
+      "name": "基础软件",
+      "detail": "含采购、销售、库存、出纳、基础报表",
+      "on": true,
+      "price": "25870",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "生产",
+      "detail": "扩展模块",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "委外",
+      "detail": "扩展模块",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "加工",
+      "detail": "扩展模块",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "OA（行政审批）",
+      "detail": "扩展模块",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "项目管理",
+      "detail": "扩展模块",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "其他定制 1",
+      "detail": "定制软件",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "其他定制 2",
+      "detail": "定制软件",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "其他定制 3",
+      "detail": "定制软件",
+      "on": false,
+      "price": "",
+      "rate": "100%",
+      "remark": ""
+    }
+  ],
+  "deploy": {
+    "name": "部署费用",
+    "detail": "在客户服务器上部署开通；客户自行安装则关闭",
+    "on": true,
+    "price": "7960",
+    "rate": "100%",
+    "remark": ""
+  },
+  "dataImport": {
+    "name": "数据导入",
+    "detail": "初始数据导入，按导入的数据量评估；参考起步价 3,800 元",
+    "on": false,
+    "price": "",
+    "rate": "100%",
+    "remark": ""
+  },
+  "service": [
+    {
+      "name": "第一年服务费",
+      "on": true,
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "第二年服务费",
+      "on": true,
+      "rate": "100%",
+      "remark": ""
+    },
+    {
+      "name": "第三年服务费",
+      "on": true,
+      "rate": "100%",
+      "remark": ""
+    }
+  ]
+}
