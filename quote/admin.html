@@ -8,7 +8,7 @@
     :root { --navy:#1b3a4b; --teal:#1f6f6a; --ink:#1c2830; --muted:#5c6b73; --line:#d5ddd8; --input:#fff4cc; --page:#eef2f0; --panel:#f5f8f7; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--page); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; }
-    main { width:min(1100px, calc(100% - 32px)); margin:22px auto 48px; background:#fff; padding:24px; box-shadow:0 10px 30px rgba(27,58,75,.08); }
+    main { width:min(1100px, calc(100% - 32px)); margin:22px auto 64px; background:#fff; padding:24px; box-shadow:0 10px 30px rgba(27,58,75,.08); }
     h1 { margin:0 0 6px; color:var(--navy); font-size:26px; }
     h2 { margin:22px 0 8px; color:var(--navy); font-size:18px; }
     p { color:var(--muted); line-height:1.6; }
@@ -23,9 +23,14 @@
     .publish-box h2 { margin:0 0 6px; }
     .publish-box p { margin:0 0 12px; font-size:14px; }
     .bar { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-    button, a.btn { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; }
+    button, a.btn { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; transition:background .15s, color .15s, transform .08s; }
+    button:active, a.btn:active { transform:scale(.97); }
     button.primary { background:var(--navy); color:#fff; }
-    .status { margin:10px 0 0; color:var(--teal); font-size:14px; min-height:20px; }
+    button.done, a.btn.done { background:var(--teal); border-color:var(--teal); color:#fff; }
+    .status { margin:10px 0 0; color:var(--teal); font-size:14px; min-height:20px; font-weight:500; }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(16px); background:var(--navy); color:#fff; padding:12px 18px; border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.22); font-size:14px; line-height:1.5; max-width:min(92vw, 460px); text-align:center; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:9999; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    .toast.error { background:#a63232; }
     #fallback-wrap { display:none; margin-top:12px; }
     #fallback-json { min-height:140px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; background:#fff; border-color:var(--line); }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -44,7 +49,7 @@
         <button type="button" class="primary" data-action="copy">一键复制最新 config.json</button>
         <button type="button" data-action="download">导出 config.json</button>
         <a class="btn" href="erp-quote.html?preview=1" target="_blank" data-action="preview">预览报价单</a>
-        <a class="btn" href="erp-quote.html" target="_blank">打开已发布的 ERP报价单</a>
+        <a class="btn" href="erp-quote.html" target="_blank" data-action="open-live">打开已发布的 ERP报价单</a>
       </div>
       <p class="status" id="status-top"></p>
       <div id="fallback-wrap">
@@ -92,18 +97,40 @@
       <button type="button" data-action="download">导出 config.json</button>
       <button type="button" id="save">只保存在本机</button>
       <a class="btn" id="preview" href="erp-quote.html?preview=1" target="_blank" data-action="preview">预览报价单</a>
-      <a class="btn" href="erp-quote.html" target="_blank">打开已发布的 ERP报价单</a>
+      <a class="btn" href="erp-quote.html" target="_blank" data-action="open-live">打开已发布的 ERP报价单</a>
       <button type="button" id="reload-live">重新读取线上配置</button>
     </div>
     <p class="status" id="status"></p>
   </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
     let cfg = null;
+    let toastTimer = null;
     localStorage.removeItem("erp-quote-gh-token");
     const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-    function setStatus(msg) {
+    function showToast(msg, isError) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.toggle("error", Boolean(isError));
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+    function flashButton(btn, label) {
+      if (!btn) return;
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      clearTimeout(btn._flashTimer);
+      btn.textContent = label;
+      btn.classList.add("done");
+      btn._flashTimer = setTimeout(() => {
+        btn.textContent = btn.dataset.origText;
+        btn.classList.remove("done");
+      }, 1800);
+    }
+    function setStatus(msg, isError) {
       document.getElementById("status-top").textContent = msg;
       document.getElementById("status").textContent = msg;
+      showToast(msg, isError);
     }
     function onSelect(on, attr) {
       return `<select ${attr}><option value="打开" ${on ? "selected" : ""}>打开</option><option value="关闭" ${on ? "" : "selected"}>关闭</option></select>`;
@@ -175,7 +202,7 @@
       localStorage.setItem("erp-quote-config", json);
       return json;
     }
-    async function copyConfig() {
+    async function copyConfig(btn) {
       const json = persistAndSerialize();
       const fallbackWrap = document.getElementById("fallback-wrap");
       const fallbackBox = document.getElementById("fallback-json");
@@ -183,7 +210,8 @@
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(json);
           fallbackWrap.style.display = "none";
-          setStatus("已保存在本机并复制最新 config.json。请发给 PM，直接推送到 squall0723/hh-erp 上线（无需令牌）。");
+          flashButton(btn, "✓ 已复制 config.json");
+          setStatus("✓ 已保存并复制最新 config.json，请粘贴发给 PM 推上线。");
           return;
         }
       } catch (e) {}
@@ -194,12 +222,14 @@
       let copied = false;
       try { copied = document.execCommand("copy"); } catch (e) {}
       if (copied) {
-        setStatus("已保存在本机并复制最新 config.json。请发给 PM，直接推送到 squall0723/hh-erp 上线（无需令牌）。");
+        flashButton(btn, "✓ 已复制 config.json");
+        setStatus("✓ 已保存并复制最新 config.json，请粘贴发给 PM 推上线。");
       } else {
-        setStatus("已保存在本机并生成最新 config.json。请从上方文本框复制或点击「导出 config.json」发给 PM 上线。");
+        flashButton(btn, "已生成，请手动复制");
+        setStatus("已生成最新 config.json，请从上方文本框复制或点「导出 config.json」发给 PM。", true);
       }
     }
-    function downloadConfig() {
+    function downloadConfig(btn) {
       const json = persistAndSerialize();
       const blob = new Blob([json], { type: "application/json;charset=utf-8" });
       const a = document.createElement("a");
@@ -207,43 +237,63 @@
       a.download = "config.json";
       a.click();
       URL.revokeObjectURL(a.href);
-      setStatus("已保存在本机并导出 config.json。请把文件发给 PM，直接推送到 squall0723/hh-erp 上线（无需令牌）。");
+      flashButton(btn, "✓ 已导出 config.json");
+      setStatus("✓ 已保存并导出 config.json，请把文件发给 PM 推上线。");
     }
     document.addEventListener("click", e => {
-      if (e.target.id === "add-soft") {
+      const btn = e.target.closest("button, a.btn");
+      if (!btn) return;
+      if (btn.id === "add-soft") {
         collect();
         cfg.software.push({ name:"新项目", detail:"", on:false, price:"", rate:"100%", remark:"" });
         renderSoftware();
+        flashButton(btn, "✓ 已增加一行");
+        setStatus("✓ 已增加一条新的软件项目，编辑完记得复制或导出。");
       }
-      if (e.target.dataset.del != null) {
+      if (btn.dataset.del != null) {
         collect();
-        cfg.software.splice(Number(e.target.dataset.del), 1);
+        const removed = cfg.software.splice(Number(btn.dataset.del), 1)[0];
         renderSoftware();
+        setStatus("✓ 已删除软件项目「" + (removed?.name || "未命名") + "」。");
       }
-      if (e.target.dataset.action === "copy") {
-        copyConfig();
+      if (btn.dataset.action === "copy") {
+        copyConfig(btn);
       }
-      if (e.target.dataset.action === "download") {
-        downloadConfig();
+      if (btn.dataset.action === "download") {
+        downloadConfig(btn);
       }
-      if (e.target.dataset.action === "preview") {
+      if (btn.dataset.action === "preview") {
         persistAndSerialize();
+        flashButton(btn, "✓ 正在打开预览…");
+        setStatus("✓ 已同步当前修改，正在新窗口打开预览报价单。");
+      }
+      if (btn.dataset.action === "open-live") {
+        flashButton(btn, "✓ 正在打开线上版…");
+        setStatus("正在新窗口打开当前已发布的 ERP报价单。");
       }
     });
-    document.getElementById("save").addEventListener("click", () => {
+    document.getElementById("save").addEventListener("click", e => {
       persistAndSerialize();
-      setStatus("已保存在这个浏览器。预览报价单会显示刚改的内容，需要上线时点复制或导出发给 PM。");
+      flashButton(e.currentTarget, "✓ 已保存在本机");
+      setStatus("✓ 已保存在这个浏览器，预览报价单会显示刚改的内容。");
     });
-    document.getElementById("reload-live").addEventListener("click", async () => {
+    document.getElementById("reload-live").addEventListener("click", async e => {
+      const btn = e.currentTarget;
+      const orig = btn.dataset.origText || btn.textContent;
+      btn.dataset.origText = orig;
+      btn.textContent = "读取中…";
+      setStatus("正在重新读取线上已发布的 config.json…");
       try {
         const res = await fetch("config.json", { cache:"no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         cfg = await res.json();
         localStorage.removeItem("erp-quote-config");
         fill();
-        setStatus("已重新读取线上已发布的 config.json，本机未发布缓存已清空。");
-      } catch (e) {
-        setStatus("读取线上配置失败：" + e.message);
+        flashButton(btn, "✓ 已同步线上配置");
+        setStatus("✓ 已重新读取线上最新配置，本机未发布草稿已清空。");
+      } catch (err) {
+        btn.textContent = orig;
+        setStatus("读取线上配置失败：" + err.message, true);
       }
     });
     async function start() {
