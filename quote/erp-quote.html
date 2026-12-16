@@ -53,7 +53,6 @@
     <h1 id="page-title">ERP报价单</h1>
     <p class="sub" id="page-sub">软件费用、部署费用、数据导入、三年服务费分开计算。打开的项目才计入合计。</p>
     <div class="meta"><div><span>客户名称</span><input id="customer-name" class="remark" aria-label="客户名称" placeholder="填写客户名称"></div><div><span>报价日期</span><input id="quote-date" aria-label="报价日期" value="2026年12月16日"></div></div>
-    <p class="note" id="page-note">黄色格子可填。选购选「打开」才计入对应小计。折扣率 100% 为不打折，60% 为六折，也可直接填 60。每年服务费 = 已打开软件的原价合计 × 15%，再按该年折扣率折算。部署选「关闭」表示客户自行安装，部署费不计。数据导入按导入的数据量评估，默认关闭，打开并填上原价后才计入合计。</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -289,7 +288,6 @@ ${sheet.outerHTML}
         document.title = cfg.title;
       }
       if (cfg.subtitle != null) document.getElementById("page-sub").textContent = cfg.subtitle;
-      if (cfg.note != null) document.getElementById("page-note").textContent = cfg.note;
       if (cfg.footerNote != null) document.getElementById("page-footer").textContent = cfg.footerNote;
       if (cfg.quoteDate) document.getElementById("quote-date").value = cfg.quoteDate;
       if (cfg.servicePercent != null && cfg.servicePercent !== "") servicePercent = Number(cfg.servicePercent);
