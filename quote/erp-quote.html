@@ -63,7 +63,6 @@
         <tbody id="body"></tbody>
       </table>
     </div>
-    <p class="note" id="page-footer">附加软件和定制软件的原价目前留空，填上并打开后，会计入软件价格，并带动三年服务费一起变化。</p>
     <div class="sign"><div>报价单位（盖章）</div><div>客户确认（盖章）</div></div>
   </main>
   <script>
@@ -288,7 +287,6 @@ ${sheet.outerHTML}
         document.title = cfg.title;
       }
       if (cfg.subtitle != null) document.getElementById("page-sub").textContent = cfg.subtitle;
-      if (cfg.footerNote != null) document.getElementById("page-footer").textContent = cfg.footerNote;
       if (cfg.quoteDate) document.getElementById("quote-date").value = cfg.quoteDate;
       if (cfg.servicePercent != null && cfg.servicePercent !== "") servicePercent = Number(cfg.servicePercent);
       if (Array.isArray(cfg.software)) {
