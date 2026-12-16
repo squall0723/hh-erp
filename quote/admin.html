@@ -5,23 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ERP报价单后台</title>
   <style>
-    :root { --navy:#1b3a4b; --teal:#1f6f6a; --ink:#1c2830; --muted:#5c6b73; --line:#d5ddd8; --input:#fff4cc; --page:#eef2f0; }
+    :root { --navy:#1b3a4b; --teal:#1f6f6a; --ink:#1c2830; --muted:#5c6b73; --line:#d5ddd8; --input:#fff4cc; --page:#eef2f0; --panel:#f5f8f7; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--page); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif; }
     main { width:min(1100px, calc(100% - 32px)); margin:22px auto 48px; background:#fff; padding:24px; box-shadow:0 10px 30px rgba(27,58,75,.08); }
     h1 { margin:0 0 6px; color:var(--navy); font-size:26px; }
     h2 { margin:22px 0 8px; color:var(--navy); font-size:18px; }
-    p { color:var(--muted); }
+    p { color:var(--muted); line-height:1.6; }
     label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
     input, textarea, select { font:inherit; border:1px solid #e2c98a; background:var(--input); padding:6px 8px; width:100%; }
     textarea { min-height:72px; resize:vertical; }
     table { width:100%; border-collapse:collapse; font-size:14px; }
     th, td { border:1px solid var(--line); padding:6px; vertical-align:middle; }
     th { background:var(--teal); color:#fff; }
-    .bar { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    .table-wrap { overflow-x:auto; }
+    .publish-box { margin:16px 0 20px; padding:16px; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--teal); }
+    .publish-box h2 { margin:0 0 6px; }
+    .publish-box p { margin:0 0 12px; font-size:14px; }
+    .bar { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
     button, a.btn { border:1px solid var(--navy); background:#fff; color:var(--navy); padding:8px 14px; font:inherit; cursor:pointer; text-decoration:none; }
     button.primary { background:var(--navy); color:#fff; }
-    #status { margin-top:10px; color:var(--teal); }
+    .status { margin:10px 0 0; color:var(--teal); font-size:14px; min-height:20px; }
+    #fallback-wrap { display:none; margin-top:12px; }
+    #fallback-json { min-height:140px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; background:#fff; border-color:var(--line); }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     @media (max-width:760px) { .grid { grid-template-columns:1fr; } main { width:calc(100% - 16px); padding:14px; } }
   </style>
@@ -29,12 +35,24 @@
 <body>
   <main>
     <h1>ERP报价单后台</h1>
-    <p>在这里改 ERP报价单 的标题、私有化部署内容、价格、默认是否打开和折扣。填完后点「更新到 GitHub」，公开的报价单链接会跟着更新。</p>
-    <h2>更新到网站</h2>
-    <p>第一次使用时，在下面填入一个只能改这个仓库的 GitHub 访问令牌。令牌只保存在你这台电脑的浏览器里，不会写进网页。</p>
-    <label for="gh-token">GitHub 访问令牌</label>
-    <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_ 开头的令牌">
-    <div class="bar"><button type="button" class="primary" id="publish">更新到 GitHub</button></div>
+    <p>在这里修改 ERP报价单 的标题、私有化部署内容、价格、默认是否打开和折扣。无需填写 GitHub 令牌。</p>
+
+    <section class="publish-box">
+      <h2>更新到公开报价单（无需令牌）</h2>
+      <p>改完配置后，点下方按钮一键复制或导出最新 <code>config.json</code>，直接发给 PM 推送到 <code>squall0723/hh-erp</code> 上线即可（PM 侧已有仓库推送权限，不用手动填令牌）。</p>
+      <div class="bar">
+        <button type="button" class="primary" data-action="copy">一键复制最新 config.json</button>
+        <button type="button" data-action="download">导出 config.json</button>
+        <a class="btn" href="erp-quote.html?preview=1" target="_blank" data-action="preview">预览报价单</a>
+        <a class="btn" href="erp-quote.html" target="_blank">打开已发布的 ERP报价单</a>
+      </div>
+      <p class="status" id="status-top"></p>
+      <div id="fallback-wrap">
+        <label for="fallback-json">当前浏览器限制了自动剪贴板，请直接全选复制下面的最新 config.json 发给 PM：</label>
+        <textarea id="fallback-json" readonly></textarea>
+      </div>
+    </section>
+
     <label for="title">页面标题</label>
     <input id="title">
     <label for="subtitle">副标题</label>
@@ -62,22 +80,31 @@
     <h2>数据导入</h2>
     <div id="import"></div>
     <h2>服务费</h2>
-    <table>
-      <thead><tr><th>项目</th><th>默认</th><th>折扣率</th><th>备注</th></tr></thead>
-      <tbody id="service"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th>默认</th><th>折扣率</th><th>备注</th></tr></thead>
+        <tbody id="service"></tbody>
+      </table>
+    </div>
 
     <div class="bar">
+      <button type="button" class="primary" data-action="copy">一键复制最新 config.json</button>
+      <button type="button" data-action="download">导出 config.json</button>
       <button type="button" id="save">只保存在本机</button>
-      <a class="btn" id="preview" href="erp-quote.html?preview=1" target="_blank">预览报价单</a>
+      <a class="btn" id="preview" href="erp-quote.html?preview=1" target="_blank" data-action="preview">预览报价单</a>
       <a class="btn" href="erp-quote.html" target="_blank">打开已发布的 ERP报价单</a>
-      <button type="button" id="download">下载配置文件</button>
+      <button type="button" id="reload-live">重新读取线上配置</button>
     </div>
-    <p id="status"></p>
+    <p class="status" id="status"></p>
   </main>
   <script>
     let cfg = null;
+    localStorage.removeItem("erp-quote-gh-token");
     const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+    function setStatus(msg) {
+      document.getElementById("status-top").textContent = msg;
+      document.getElementById("status").textContent = msg;
+    }
     function onSelect(on, attr) {
       return `<select ${attr}><option value="打开" ${on ? "selected" : ""}>打开</option><option value="关闭" ${on ? "" : "selected"}>关闭</option></select>`;
     }
@@ -142,6 +169,46 @@
         st[el.dataset.k] = el.dataset.k === "on" ? el.value === "打开" : el.value;
       });
     }
+    function persistAndSerialize() {
+      collect();
+      const json = JSON.stringify(cfg, null, 2) + "\n";
+      localStorage.setItem("erp-quote-config", json);
+      return json;
+    }
+    async function copyConfig() {
+      const json = persistAndSerialize();
+      const fallbackWrap = document.getElementById("fallback-wrap");
+      const fallbackBox = document.getElementById("fallback-json");
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(json);
+          fallbackWrap.style.display = "none";
+          setStatus("已保存在本机并复制最新 config.json。请发给 PM，直接推送到 squall0723/hh-erp 上线（无需令牌）。");
+          return;
+        }
+      } catch (e) {}
+      fallbackWrap.style.display = "block";
+      fallbackBox.value = json;
+      fallbackBox.focus();
+      fallbackBox.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch (e) {}
+      if (copied) {
+        setStatus("已保存在本机并复制最新 config.json。请发给 PM，直接推送到 squall0723/hh-erp 上线（无需令牌）。");
+      } else {
+        setStatus("已保存在本机并生成最新 config.json。请从上方文本框复制或点击「导出 config.json」发给 PM 上线。");
+      }
+    }
+    function downloadConfig() {
+      const json = persistAndSerialize();
+      const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setStatus("已保存在本机并导出 config.json。请把文件发给 PM，直接推送到 squall0723/hh-erp 上线（无需令牌）。");
+    }
     document.addEventListener("click", e => {
       if (e.target.id === "add-soft") {
         collect();
@@ -153,73 +220,31 @@
         cfg.software.splice(Number(e.target.dataset.del), 1);
         renderSoftware();
       }
+      if (e.target.dataset.action === "copy") {
+        copyConfig();
+      }
+      if (e.target.dataset.action === "download") {
+        downloadConfig();
+      }
+      if (e.target.dataset.action === "preview") {
+        persistAndSerialize();
+      }
     });
-    const tokenInput = document.getElementById("gh-token");
-    tokenInput.value = localStorage.getItem("erp-quote-gh-token") || "";
     document.getElementById("save").addEventListener("click", () => {
-      collect();
-      localStorage.setItem("erp-quote-config", JSON.stringify(cfg));
-      document.getElementById("status").textContent = "已保存在这个浏览器。预览报价单会显示刚改的内容。公开链接还没有变。";
+      persistAndSerialize();
+      setStatus("已保存在这个浏览器。预览报价单会显示刚改的内容，需要上线时点复制或导出发给 PM。");
     });
-    function toBase64(text) {
-      const bytes = new TextEncoder().encode(text);
-      let bin = "";
-      bytes.forEach(b => bin += String.fromCharCode(b));
-      return btoa(bin);
-    }
-    document.getElementById("publish").addEventListener("click", async () => {
-      const status = document.getElementById("status");
-      collect();
-      localStorage.setItem("erp-quote-config", JSON.stringify(cfg));
-      const token = tokenInput.value.trim();
-      if (!token) {
-        status.textContent = "请先填入 GitHub 访问令牌，再点「更新到 GitHub」。";
-        return;
-      }
-      localStorage.setItem("erp-quote-gh-token", token);
-      status.textContent = "正在更新 GitHub…";
-      const url = "https://api.github.com/repos/squall0723/hh-erp/contents/quote/config.json";
-      const headers = {
-        "Accept": "application/vnd.github+json",
-        "Authorization": "Bearer " + token,
-        "X-GitHub-Api-Version": "2022-11-28"
-      };
+    document.getElementById("reload-live").addEventListener("click", async () => {
       try {
-        const current = await fetch(url + "?ref=main", { headers, cache: "no-store" });
-        if (!current.ok) {
-          status.textContent = "读取线上配置失败（" + current.status + "）。请检查令牌是否能改 squall0723/hh-erp。";
-          return;
-        }
-        const meta = await current.json();
-        const body = JSON.stringify(cfg, null, 2) + "\n";
-        const put = await fetch(url, {
-          method: "PUT",
-          headers: { ...headers, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message: "Update ERP quote settings",
-            content: toBase64(body),
-            sha: meta.sha,
-            branch: "main"
-          })
-        });
-        if (!put.ok) {
-          const err = await put.json().catch(() => ({}));
-          status.textContent = "更新失败（" + put.status + "）" + (err.message ? "：" + err.message : "");
-          return;
-        }
-        status.textContent = "已写到 GitHub。网站大约一两分钟后更新，然后刷新 ERP报价单 就能看到新内容。";
+        const res = await fetch("config.json", { cache:"no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        cfg = await res.json();
+        localStorage.removeItem("erp-quote-config");
+        fill();
+        setStatus("已重新读取线上已发布的 config.json，本机未发布缓存已清空。");
       } catch (e) {
-        status.textContent = "更新失败：" + e.message;
+        setStatus("读取线上配置失败：" + e.message);
       }
-    });
-    document.getElementById("download").addEventListener("click", () => {
-      collect();
-      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type:"application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "config.json";
-      a.click();
-      URL.revokeObjectURL(a.href);
     });
     async function start() {
       const local = localStorage.getItem("erp-quote-config");
