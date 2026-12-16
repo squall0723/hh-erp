@@ -30,6 +30,11 @@
   <main>
     <h1>ERP报价单后台</h1>
     <p>在这里改 ERP报价单 的标题、私有化部署内容、价格、默认是否打开和折扣。填完后点「更新到 GitHub」，公开的报价单链接会跟着更新。</p>
+    <h2>更新到网站</h2>
+    <p>第一次使用时，在下面填入一个只能改这个仓库的 GitHub 访问令牌。令牌只保存在你这台电脑的浏览器里，不会写进网页。</p>
+    <label for="gh-token">GitHub 访问令牌</label>
+    <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_ 开头的令牌">
+    <div class="bar"><button type="button" class="primary" id="publish">更新到 GitHub</button></div>
     <label for="title">页面标题</label>
     <input id="title">
     <label for="subtitle">副标题</label>
@@ -62,12 +67,7 @@
       <tbody id="service"></tbody>
     </table>
 
-    <h2>更新到网站</h2>
-    <p>第一次使用时，在下面填入一个只能改这个仓库的 GitHub 访问令牌。令牌只保存在你这台电脑的浏览器里，不会写进网页。</p>
-    <label for="gh-token">GitHub 访问令牌</label>
-    <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_ 开头的令牌">
     <div class="bar">
-      <button type="button" class="primary" id="publish">更新到 GitHub</button>
       <button type="button" id="save">只保存在本机</button>
       <a class="btn" id="preview" href="erp-quote.html?preview=1" target="_blank">预览报价单</a>
       <a class="btn" href="erp-quote.html" target="_blank">打开已发布的 ERP报价单</a>
